@@ -1,0 +1,4 @@
+EXPORTS
+  D3D12SDKVersion DATA
+  D3D12SDKPath DATA
+  si_face_v4

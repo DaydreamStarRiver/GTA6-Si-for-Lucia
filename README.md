@@ -1,0 +1,101 @@
+# Si for Lucia
+
+**English** · [简体中文](README_zh-CN.md) · [Download v1.0.0](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
+
+Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears in free roam and story cutscenes, with facial animation driven by the original performance. The game’s audio stays intact.
+
+| In-Game Outfit & Cutscene | Real-Time Eyes & Mouth Animation |
+| :---: | :---: |
+| ![In-game character preview](media/preview-outfit.jpg) | ![Real-time facial animation preview](media/preview-face.jpg) |
+
+**[Download v1.0.0](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0)** · Players need `Si-Core-v1.0.0.zip` and `SHA256SUMS.txt`. [Release notes and plans](docs/RELEASE.md)
+
+Original model by [cy174 on Aplaybox](https://www.aplaybox.com/details/model/XDSY7uSnrc9V). Used with permission for this free, non-commercial mod. Please keep the attribution and do not redistribute the model separately. Character © Hypergryph.
+
+## Features
+
+- 107 mappings for Lucia’s scripted outfit changes. Some scenes still need testing.
+- Timed blinks and eye tracking. Jaw movement blends three mouth shapes during dialogue.
+- A separate `vodka-si.exe` runtime. The installer backs up four VicePeds Importer scripts before patching them and leaves the original executable, settings and saves intact.
+
+## Known limitations
+
+- Some outfits, animations or close-ups may show clipping or briefly revert to Lucia.
+- Mouth shapes follow jaw movement, so individual speech sounds may not match exactly.
+- Custom Jason models may affect facial animation. Keep the original Jason model for the first run.
+
+## Compatibility
+
+We confirmed the mod installs and runs on a laptop with a 6 GB RTX 3060. We did not benchmark it against the unmodified game.
+
+We tested offline story mode with the setup below. The installer checks the Importer scripts and may reject modified copies.
+
+| Component | Tested / Required Version | Notes |
+|---|---|---|
+| Game Data | Xbox `1.0.2.1` | Offline single-player |
+| Runtime | [VODKA](https://github.com/skuza-oss/vodka) `0.9.0` | Stock `vodka.exe` is never overwritten |
+| Hook & Loaders | [ViceHook](https://github.com/0x000NULL/vicehook), Custom Characters, [vicerpf-modloader](https://github.com/0x000NULL/vicerpf-modloader) | Must already work with stock characters |
+| Character Pipeline | [VicePeds](https://github.com/FrosttysBots/VicePeds) + Importer `1.0.4` (with `Pillow`) | Requires unmodified Importer `1.0.4` baseline scripts |
+| OS & Tooling | Windows 10/11 x64, PowerShell 5.1 / 7, Python 3.11+ | Use `-Python` to pick an interpreter; reserve several GB free for initial archive build |
+
+---
+
+## Quick Install
+
+> Use a dedicated VODKA installation for testing, back up your saves, and confirm stock character swapping works in VicePeds first.
+
+### 1. Download & Verify
+
+Download **`Si-Core-v1.0.0.zip`** and **`SHA256SUMS.txt`** from [v1.0.0 Releases](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0). Verify the SHA-256 hash matches `SHA256SUMS.txt`, then extract the ZIP into an **empty folder**:
+
+```powershell
+Get-FileHash .\Si-Core-v1.0.0.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+### 2. Dry Run & Install
+
+Close the game, launcher, and character builder. Open PowerShell in the extracted folder, set `$app` to the directory containing stock `vodka.exe` and `mods`, and **confirm `Dry run OK. No writes.` before running the install**:
+
+```powershell
+$app = 'D:\Games\VODKA\App'
+powershell -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka $app -CoreOnly -DryRun
+# Only continue after seeing "Dry run OK. No writes." above:
+powershell -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka $app -CoreOnly
+```
+
+### 3. Select Runtime & Enable In-Game
+
+1. In your launcher, switch the runtime path to **`vodka-si.exe`** in the same folder. (Your original `vodka.exe`, settings, key bindings, and saves stay untouched; launching stock `vodka.exe` loads the model without real-time facial animation.)
+2. Launch the game, open the VicePeds menu, assign **`Si.character`** to Lucia, and exit the game.
+3. Wait for VicePeds to finish building archives (several minutes on first run; wait until the builder console closes and `mods\Custom Characters\loader\places-built.txt` records `lucia si.character`), then relaunch.
+
+> The installer adds the character and facial plugin to `mods`, patches 4 VicePeds Importer scripts, adds 3 helper modules, and stores backups and state in `.si-core`. Do not delete `.si-core`. Generated archives under `mods\rpf` are managed by VicePeds.
+
+---
+
+## Uninstall & Upgrade
+
+1. Restore Lucia to the stock character in VicePeds and exit the game.
+2. Wait for VicePeds to finish rebuilding: **confirm the builder process has exited and `mods\Custom Characters\loader\places-built.txt` no longer contains `lucia si.character`**.
+3. Switch the launcher runtime back to stock `vodka.exe` and close the launcher.
+4. Open PowerShell in the extracted folder, set `$app` again, and run a dry run followed by uninstall (by default, running without extra flags removes all installed Si components):
+
+```powershell
+$app = 'D:\Games\VODKA\App'
+powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka $app -DryRun
+# Only continue after seeing "Dry run OK. No writes." above:
+powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka $app
+```
+
+The uninstaller verifies every managed file before restoring backups, stops safely if another tool edited a tracked file, and can be safely re-run if interrupted mid-cleanup. Uninstall before upgrading, and recheck compatibility after VODKA updates.
+
+---
+
+## Developers & Source
+
+Players can skip this section. To audit or rebuild `vodka-si.exe` and `SiFace.asi` from source, download the matching `Si-Source-v1.0.0.zip` and follow [BUILD.md](BUILD.md).
+
+- See [Troubleshooting](docs/FAQ.md) or open an issue with redacted logs if you hit errors, missing outfits, or clipping.
+- This is an unofficial, free fan project unaffiliated with Rockstar Games, Take-Two Interactive, Hypergryph, or upstream tool authors.
+- Original code is licensed under GPL-3.0 ([LICENSE](LICENSE)). Third-party components and character assets remain subject to their own terms; see [CREDITS.md](CREDITS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

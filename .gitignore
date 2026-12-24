@@ -1,0 +1,25 @@
+# Release archives and large binaries (hosted via GitHub Releases, not Git)
+dist/
+release/
+*.zip
+*.7z
+*.rar
+*.pack
+*.svm
+*.exe
+*.dll
+*.asi
+*.character
+*.glb
+*.pmx
+*.wav
+*.ogg
+*.opus
+*.rpf
+*.awc
+*.bin
+*.log
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db
