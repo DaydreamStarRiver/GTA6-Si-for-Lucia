@@ -1,6 +1,6 @@
 # Si for Lucia
 
-**English** · [简体中文](README_zh-CN.md) · [Download v1.0.0](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
+**English** · [简体中文](README_zh-CN.md) · [Download v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
 
 Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears in free roam and story cutscenes, with facial animation driven by the original performance. The game’s audio stays intact.
 
@@ -8,7 +8,9 @@ Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears
 | :---: | :---: |
 | ![In-game character preview](media/preview-outfit.jpg) | ![Real-time facial animation preview](media/preview-face.jpg) |
 
-**[Download v1.0.0](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0)** · Players need `Si-Core-v1.0.0.zip` and `SHA256SUMS.txt`. [Release notes and plans](docs/RELEASE.md)
+**[Download v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1)** · Players need `Si-Core-v1.0.1.zip` and `SHA256SUMS.txt`. [Release notes](docs/RELEASE.md)
+
+**Upgrading from v1.0.0?** This patch changes how VicePeds builds Lucia’s eyes. Restore Lucia and uninstall the old version before reinstalling. Replacing the executable alone will not apply the fix.
 
 Original model by [cy174 on Aplaybox](https://www.aplaybox.com/details/model/XDSY7uSnrc9V). Used with permission for this free, non-commercial mod. Please keep the attribution and do not redistribute the model separately. Character © Hypergryph.
 
@@ -46,10 +48,10 @@ We tested offline story mode with the setup below. The installer checks the Impo
 
 ### 1. Download & Verify
 
-Download **`Si-Core-v1.0.0.zip`** and **`SHA256SUMS.txt`** from [v1.0.0 Releases](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0). Verify the SHA-256 hash matches `SHA256SUMS.txt`, then extract the ZIP into an **empty folder**:
+Download **`Si-Core-v1.0.1.zip`** and **`SHA256SUMS.txt`** from [v1.0.1 Releases](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1). Verify the SHA-256 hash matches `SHA256SUMS.txt`, then extract the ZIP into an **empty folder**:
 
 ```powershell
-Get-FileHash .\Si-Core-v1.0.0.zip -Algorithm SHA256
+Get-FileHash .\Si-Core-v1.0.1.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -94,7 +96,7 @@ The uninstaller verifies every managed file before restoring backups, stops safe
 
 ## Developers & Source
 
-Players can skip this section. To audit or rebuild `vodka-si.exe` and `SiFace.asi` from source, download the matching `Si-Source-v1.0.0.zip` and follow [BUILD.md](BUILD.md).
+Players can skip this section. To audit or rebuild `vodka-si.exe` and `SiFace.asi` from source, download the matching `Si-Source-v1.0.1.zip` and follow [BUILD.md](BUILD.md).
 
 - See [Troubleshooting](docs/FAQ.md) or open an issue with redacted logs if you hit errors, missing outfits, or clipping.
 - This is an unofficial, free fan project unaffiliated with Rockstar Games, Take-Two Interactive, Hypergryph, or upstream tool authors.

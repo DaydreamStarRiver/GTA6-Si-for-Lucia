@@ -48,6 +48,16 @@ def process(world,actor,shared=None):
     carrier=fields(found['CFCE184C'])
     require(carrier[0]=='4b861486ffd95cba' and carrier[1]=='6bc24b5b3e710d12','missing custom images')
     return patch(world,carrier,False),patch(actor,carrier,True)
+def isolate_lucia_eyes(actor):
+    """Detach only the eye child in Lucia's own file. A second character uses the global child."""
+    children=[m for m in OUTFIT.finditer(actor) if m[2]=='DDE93772']
+    require(len(children)==1 and children[0][1]=='F795E8BA','unexpected Lucia eye child')
+    child=children[0]
+    parent='<_0x080EEC39>0xC850C527</_0x080EEC39>'
+    require(child[0].count(parent)==1 and child[0].count('<_0x080EEC39>')==1,'unexpected Lucia eye parent')
+    body=child[0].replace(parent,parent.replace('C850C527','00000000'))
+    return actor[:child.start()]+body+actor[child.end():]
+
 def integrate(v,mod,world,shared,outfits):
     entry=outfits+'/player_story000_00.zkit'
     with tempfile.TemporaryDirectory() as temp:
@@ -55,7 +65,7 @@ def integrate(v,mod,world,shared,outfits):
         actor=next(Path(temp).rglob('player_story000_00.zkit.xml')).read_text('utf8')
     world,actor=process(world,actor,shared)
     from si_eyes import eye_variant
-    world,actor=eye_variant(world),eye_variant(actor)
+    world,actor=eye_variant(world),isolate_lucia_eyes(eye_variant(actor))
     dest=Path(mod)/(entry+'.xml')
     require(not dest.with_suffix('').exists(),'conflicting raw actor file')
     dest.parent.mkdir(parents=True,exist_ok=True)

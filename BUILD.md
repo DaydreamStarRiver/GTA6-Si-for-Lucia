@@ -1,6 +1,6 @@
 # Building from Source / 从源码构建
 
-Use the matching **Si-Source-v1.0.0.zip** archive for native rebuilds. The Git repository alone omits the pinned upstream snapshot and model-derived face table. The stock VODKA launcher is installed separately.
+Use the matching **Si-Source-v1.0.1.zip** archive for native rebuilds. The Git repository alone omits the pinned upstream snapshot and model-derived face table. The stock VODKA launcher is installed separately.
 
 ## Rebuild / 重新编译运行时与插件
 
@@ -24,7 +24,7 @@ python -B .\scripts\runtime.py prepare D:\Source\vodka D:\Assets\si.bin D:\Build
 python -B .\scripts\character.py D:\Assets\Si.character D:\Assets\Si-Jaw.glb D:\Build\Si.character
 ```
 
-- `prepare` copies only the files pinned in `scripts/runtime-inputs.json` from a matching VODKA `0.9.0` tree with original line endings. The full-file overlays under `source/vodka`, `source/larp-gpu`, and `source/larp-opus` replace the corresponding paths. The snapshot inside `Si-Source-v1.0.0.zip` is already prepared.
+- `prepare` copies only the files pinned in `scripts/runtime-inputs.json` from a matching VODKA `0.9.0` tree with original line endings. The full-file overlays under `source/vodka`, `source/larp-gpu`, and `source/larp-opus` replace the corresponding paths. The snapshot inside `Si-Source-v1.0.1.zip` is already prepared.
 - `character.py` updates gaze weights and refreshes the embedded character digest. For repacking without modifying the rig, reuse `payload/core/Si.character` from the matching Core archive. Model and face table terms are documented in [CREDITS.md](CREDITS.md).
 
 ## Packaging / 打包发行归档

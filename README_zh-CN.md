@@ -1,6 +1,6 @@
 # Si for Lucia · 祀
 
-[English](README.md) · **简体中文** · [下载 v1.0.0](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0) · [常见问题](docs/FAQ.md) · [构建指南](BUILD.md) · [署名与许可](CREDITS.md)
+[English](README.md) · **简体中文** · [下载 v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1) · [常见问题](docs/FAQ.md) · [构建指南](BUILD.md) · [署名与许可](CREDITS.md)
 
 在《GTA VI》故事模式中，用《明日方舟：终末地》的祀替换 Lucia。自由探索和剧情过场保留游戏原声，角色会随对白改变口型。
 
@@ -8,7 +8,9 @@
 | :---: | :---: |
 | ![实机角色外观](media/preview-outfit.jpg) | ![实时面部与眼部动画](media/preview-face.jpg) |
 
-**[下载 v1.0.0](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0)** · 玩家只需下载 `Si-Core-v1.0.0.zip` 和 `SHA256SUMS.txt`。[版本说明与后续计划](docs/RELEASE.md)
+**[下载 v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1)** · 玩家只需下载 `Si-Core-v1.0.1.zip` 和 `SHA256SUMS.txt`。[版本说明](docs/RELEASE.md)
+
+**从 v1.0.0 升级**　这次修复针对近景中的双重眼睛。请先在 VicePeds 还原露西亚并卸载旧版，再安装新版、重新选择祀并等待重建。只替换运行程序不会生效。
 
 原模型由 [cy174 制作并发布于模之屋](https://www.aplaybox.com/details/model/XDSY7uSnrc9V)。经作者同意，本模组对模型进行了格式转换、骨骼重绑和材质调整，免费供非商业使用。请保留署名，勿拆出模型单独分发。角色版权归鹰角网络所有。
 
@@ -46,10 +48,10 @@
 
 ### 1. 下载并校验压缩包
 
-前往 [v1.0.0 发行页](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.0) 下载 **`Si-Core-v1.0.0.zip`** 和 **`SHA256SUMS.txt`**，在下载目录运行 PowerShell 核对哈希一致后，解压到任意**空目录**：
+前往 [v1.0.1 发行页](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1) 下载 **`Si-Core-v1.0.1.zip`** 和 **`SHA256SUMS.txt`**，在下载目录运行 PowerShell 核对哈希一致后，解压到任意**空目录**：
 
 ```powershell
-Get-FileHash .\Si-Core-v1.0.0.zip -Algorithm SHA256
+Get-FileHash .\Si-Core-v1.0.1.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -94,7 +96,7 @@ powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka 
 
 ## 开发者与源码
 
-普通玩家无需关注此节。需要审计或重新编译 `vodka-si.exe`、`SiFace.asi` 的开发者，请下载同版本 `Si-Source-v1.0.0.zip` 并参阅 [构建指南（BUILD.md）](BUILD.md)。
+普通玩家无需关注此节。需要审计或重新编译 `vodka-si.exe`、`SiFace.asi` 的开发者，请下载同版本 `Si-Source-v1.0.1.zip` 并参阅 [构建指南（BUILD.md）](BUILD.md)。
 
 - 遇到问题请先查看 [常见问题（docs/FAQ.md）](docs/FAQ.md)，或提交 Issue。分享日志前请隐去用户名、本机路径和账号信息。
 - 本项目为非官方免费同人开源项目，与 Rockstar Games、Take-Two Interactive、鹰角网络及各上游工具作者无隶属关系。

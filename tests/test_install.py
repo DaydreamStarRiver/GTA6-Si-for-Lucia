@@ -236,4 +236,28 @@ class CoreInstall(unittest.TestCase):
                 m.check_space(self.app,fake_paths,fake_sources,fake_entries)
         self.assertEqual(set(checked),{'D:','E:'})
 
+class EyeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0,str(root/'source/lucia-scenes'))
+        import lucia_scenes
+        cls.detach=staticmethod(lucia_scenes.isolate_lucia_eyes)
+        cls.child=('        <Item type="_0xF795E8BA">\n'
+                   '          <_0x65121749>0xDDE93772</_0x65121749>\n'
+                   '          <_0x080EEC39>0xC850C527</_0x080EEC39>\n        </Item>\n')
+    def test_isolated_actor(self):
+        other=self.child.replace("DDE93772","12345678")
+        self.assertEqual(self.detach(other+self.child),other+self.child.replace("C850C527","00000000"))
+    def test_reject_duplicate_or_missing_parent(self):
+        parent='          <_0x080EEC39>0xC850C527</_0x080EEC39>\n'
+        self.assertIn(parent,self.child)
+        for replacement in ('',parent*2,parent+parent.replace('C850C527','00000000')):
+            with self.assertRaises(ValueError):
+                self.detach(self.child.replace(parent,replacement))
+
+    def test_reject_unknown_eye_graph(self):
+        for invalid in ("",self.child*2,self.child.replace("C850C527","12345678"),self.child.replace("F795E8BA","A9D57751")):
+            with self.assertRaises(ValueError):
+                self.detach(invalid)
+
 if __name__=='__main__': unittest.main(verbosity=2)
