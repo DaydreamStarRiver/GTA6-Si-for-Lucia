@@ -137,6 +137,65 @@ class CoreInstall(unittest.TestCase):
     def run_core(self,fn,*args,**kw):
         with patch.object(m,'CHAR_SHA',self.char_sha), patch.object(pi,'BASES',self.bases):
             return fn(*args,**kw)
+    def test_preflight_rejects_other_installation_records(self):
+        for name in (".dual-core", ".endmin-core"):
+            with self.subTest(name=name):
+                folder = self.app / name
+                folder.mkdir()
+                with self.assertRaisesRegex(ValueError, "Conflicting character installation"):
+                    m.install(self.app, self.zdd, "core", self.p, True)
+                folder.rmdir()
+
+    def test_busy_importer_lock_and_release(self):
+        import msvcrt
+        spec=self.app/m.CHAR/'loader/importer.json'
+        meta=json.loads(spec.read_bytes())
+        root=self.app.parent/'work with spaces'
+        meta['env']['CHARACTERSWAP_WORK']=str(root)
+        spec.write_text(json.dumps(meta),encoding="utf8")
+        with m.importer_lock(self.app,self.zdd,True):
+            self.assertFalse(root.exists())
+        root.mkdir()
+        with (root/'lock').open('a') as other:
+            msvcrt.locking(other.fileno(),msvcrt.LK_NBLCK,1)
+            for dry in (True,False):
+                with self.assertRaisesRegex(ValueError,'Importer busy'):
+                    with m.importer_lock(self.app,self.zdd,dry):
+                        self.fail('busy lock acquired')
+        with m.importer_lock(self.app,self.zdd,False):
+            with self.assertRaisesRegex(ValueError,'Importer busy'):
+                with m.importer_lock(self.app,self.zdd,True):
+                    self.fail('lost exclusive lock')
+        with m.importer_lock(self.app,self.zdd,True):
+            pass
+
+    def test_renamed_and_repacked_character_blocks_uninstall(self):
+        self.run_core(m.install,self.app,self.zdd,'core',self.p,False)
+        root=self.app/m.CHAR
+        alias=root/'Renamed model.character'
+        original=root/'Si.character'
+        put(alias,original.read_bytes())
+        for place in ('places.txt','places-built.txt'):
+            flag=root/'loader'/place
+            put(flag,b'lucia\tRenamed model.character\r\n')
+            with self.assertRaisesRegex(ValueError,'Restore original'):
+                m.uninstall(self.app,self.zdd,'core',False)
+            self.assertTrue(original.is_file())
+            flag.unlink()
+        meta=b'{"id":"Si"}'
+        put(alias,b'GTA6CHAR'+bytes(4)+len(meta).to_bytes(4,"little")+meta)
+        work=m.work_dir(self.app,self.zdd)
+        put(work/'places.json',json.dumps({'lucia':{'file':alias.name}}).encode())
+        with self.assertRaisesRegex(ValueError,'Restore original'):
+            m.uninstall(self.app,self.zdd,'core',True)
+        put(work/'places.json',b'{}')
+        put(work/'installed.json',b'{"installed":{"slots":{"lucia":{"name":"Si (own proportions)"}}}}')
+        with self.assertRaisesRegex(ValueError,'Restore original'):
+            m.uninstall(self.app,self.zdd,'core',True)
+        put(work/'installed.json',b'{"installed":null}')
+        m.uninstall(self.app,self.zdd,'core',False)
+        self.assertTrue(alias.exists())
+
     def test_core_dry_install_and_uninstall(self):
         self.assertEqual(m.zdd_path(self.app),self.zdd.resolve())
         self.run_core(m.install,self.app,self.zdd,'core',self.p,True)

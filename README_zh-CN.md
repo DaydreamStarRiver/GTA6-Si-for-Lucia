@@ -1,6 +1,8 @@
 # Si for Lucia · 祀
 
-[English](README.md) · **简体中文** · [下载 v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1) · [常见问题](docs/FAQ.md) · [构建指南](BUILD.md) · [署名与许可](CREDITS.md)
+[English](README.md) · **简体中文** · [下载 v1.0.2](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) · [常见问题](docs/FAQ.md) · [构建指南](BUILD.md) · [署名与许可](CREDITS.md)
+
+> **双角色模式**　可同时用祀替换 Lucia、女管理员替换 Jason。请另取[女管理员 v1.0.0-beta.1](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1)，保留 ZIP，按[双角色安装指南](docs/DUAL.md)操作。只玩祀则沿用下方单人步骤。两个入口二选一。
 
 在《GTA VI》故事模式中，用《明日方舟：终末地》的祀替换 Lucia。自由探索和剧情过场保留游戏原声，角色会随对白改变口型。
 
@@ -8,9 +10,16 @@
 | :---: | :---: |
 | ![实机角色外观](media/preview-outfit.jpg) | ![实时面部与眼部动画](media/preview-face.jpg) |
 
-**[下载 v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1)** · 玩家只需下载 `Si-Core-v1.0.1.zip` 和 `SHA256SUMS.txt`。[版本说明](docs/RELEASE.md)
+## 选择安装模式
 
-**从 v1.0.0 升级**　这次修复针对近景中的双重眼睛。请先在 VicePeds 还原露西亚并卸载旧版，再安装新版、重新选择祀并等待重建。只替换运行程序不会生效。
+| 玩法 | 下载 | 安装入口 |
+| --- | --- | --- |
+| 只替换 Lucia | [祀 Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) | 下方 `Install-SiMod.ps1` |
+| 祀和女管理员同时登场 | [祀 Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) ＋ [女管理员 Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | [双角色指南](docs/DUAL.md)中的 `Install-Dual.ps1` |
+
+每份 ZIP 用对应发行页的 `SHA256SUMS.txt` 校验。[版本说明](docs/RELEASE.md)
+
+**升级建议**　v1.0.2 增加双角色模式和安装保护。只玩祀且 v1.0.1 运行正常时可以保留旧版。切换版本前请先恢复原版角色，等待重建结束，再用旧版卸载器还原文件。
 
 原模型由 [cy174 制作并发布于模之屋](https://www.aplaybox.com/details/model/XDSY7uSnrc9V)。经作者同意，本模组对模型进行了格式转换、骨骼重绑和材质调整，免费供非商业使用。请保留署名，勿拆出模型单独分发。角色版权归鹰角网络所有。
 
@@ -24,7 +33,8 @@
 
 - 部分换装、特殊动作或近距离镜头下可能穿模，或暂时显示原版 Lucia。
 - 口型根据下颌运动估算，无法精确对应每个音素。
-- 同时替换 Jason 可能影响面部动画。首次使用请保留原版 Jason。
+- 单人模式保留原版 Jason。两个单人安装器会修改同一套导入脚本，禁止叠装。切换模式前必须先恢复原版角色并用旧安装器卸载。
+- 双角色模式已验证开场同框和女管理员 F7 往返。关闭窗口时出现过挂起超时，存档写入未验证。请使用独立环境并备份存档。
 
 ## 兼容性
 
@@ -42,16 +52,16 @@
 
 ---
 
-## 快速安装
+## 单人安装 · 只替换 Lucia
 
 > 安装前建议使用独立的 VODKA 目录并备份当前存档，先用原版角色确认 VicePeds 切换正常。
 
 ### 1. 下载并校验压缩包
 
-前往 [v1.0.1 发行页](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1) 下载 **`Si-Core-v1.0.1.zip`** 和 **`SHA256SUMS.txt`**，在下载目录运行 PowerShell 核对哈希一致后，解压到任意**空目录**：
+准备好 **`Si-Core-v1.0.2.zip`** 和 **`SHA256SUMS.txt`**，在下载目录运行 PowerShell 核对哈希一致后，解压到任意**空目录**。
 
 ```powershell
-Get-FileHash .\Si-Core-v1.0.1.zip -Algorithm SHA256
+Get-FileHash .\Si-Core-v1.0.2.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -81,13 +91,13 @@ powershell -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka $a
 1. 先在 VicePeds 菜单中将 Lucia 切回原版角色并退出游戏。
 2. 等待 VicePeds 完成归档还原：**确认重建控制台/进程已退出，且 `mods\Custom Characters\loader\places-built.txt` 中不再包含 `lucia si.character`**。
 3. 在启动器中将内核路径切回原版 `vodka.exe`，关闭启动器。
-4. 在解压目录打开 PowerShell，重新指定 `$app` 并执行预检与卸载（不加额外参数时，默认会清理当前目录中已安装的全部 Si 组件）：
+4. 在解压目录打开 PowerShell，重新指定 `$app` 并执行预检与卸载（这里仅卸载 Core）：
 
 ```powershell
 $app = 'D:\Games\VODKA\App'
-powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka $app -DryRun
+powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -CoreOnly -Vodka $app -DryRun
 # 确认上方输出 "Dry run OK. No writes." 后再执行下一行：
-powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka $app
+powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -CoreOnly -Vodka $app
 ```
 
 卸载程序会先校验所有受管文件再恢复备份，若检测到文件被其他工具改动会安全中止；即使中途异常中断也可安全重试。升级版本前请先卸载旧版；VODKA 更新后需重新确认兼容性。
@@ -96,7 +106,7 @@ powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka 
 
 ## 开发者与源码
 
-普通玩家无需关注此节。需要审计或重新编译 `vodka-si.exe`、`SiFace.asi` 的开发者，请下载同版本 `Si-Source-v1.0.1.zip` 并参阅 [构建指南（BUILD.md）](BUILD.md)。
+普通玩家无需关注此节。需要审计或重新编译 `vodka-si.exe`、`SiFace.asi` 的开发者，请下载同版本 `Si-Source-v1.0.2.zip` 并参阅 [构建指南（BUILD.md）](BUILD.md)。
 
 - 遇到问题请先查看 [常见问题（docs/FAQ.md）](docs/FAQ.md)，或提交 Issue。分享日志前请隐去用户名、本机路径和账号信息。
 - 本项目为非官方免费同人开源项目，与 Rockstar Games、Take-Two Interactive、鹰角网络及各上游工具作者无隶属关系。

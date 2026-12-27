@@ -7,3 +7,6 @@
 - Si is a character from *Arknights: Endfield* by Hypergryph. Original MMD model by [cy174 on Aplaybox](https://www.aplaybox.com/details/model/XDSY7uSnrc9V). The adapted GLB and derived face table remain subject to separate terms; see [CREDITS.md](CREDITS.md).
 - Release archives contain no original game archives, audio assets, model weights, or raw PMX files.
 - This unofficial fan project is independent of Rockstar Games, Take-Two Interactive, Hypergryph, and upstream tool authors.
+
+
+DualRC02 also includes the female Endministrator adaptations, both face drivers and HeadCam. See [credits](CREDITS.md). The modified VicePeds files retain the MIT notice in dual/importer/LICENSE (Source) and payload/dual/importer/LICENSE (Core).

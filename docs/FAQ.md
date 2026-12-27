@@ -1,5 +1,7 @@
 # 常见问题与排错 / Troubleshooting
 
+**双角色问题 / Dual mode**　核对 `vodka-dual.exe`、两个角色和三个插件，见[双人指南 / check both assignments and all three plugins](DUAL.md)。下文为单人模式。 / The following steps cover standalone mode.
+
 ### 换了模型，但眼睛和嘴不动 / Model loads without facial animation
 
 1. 确认启动器当前运行的是同目录下的 `vodka-si.exe`，而不是原版 `vodka.exe`。

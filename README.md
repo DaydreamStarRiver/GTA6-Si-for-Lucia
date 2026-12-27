@@ -1,6 +1,8 @@
 # Si for Lucia
 
-**English** · [简体中文](README_zh-CN.md) · [Download v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
+**English** · [简体中文](README_zh-CN.md) · [Download v1.0.2](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
+
+> **Dual mode** · Play as Si (Lucia) and the female Endministrator (Jason) together. Keep the [AdminF v1.0.0-beta.1 Core ZIP](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) intact and follow the [dual guide](docs/DUAL.md). For Si alone, follow the standalone steps below. Choose one mode.
 
 Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears in free roam and story cutscenes, with facial animation driven by the original performance. The game’s audio stays intact.
 
@@ -8,9 +10,16 @@ Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears
 | :---: | :---: |
 | ![In-game character preview](media/preview-outfit.jpg) | ![Real-time facial animation preview](media/preview-face.jpg) |
 
-**[Download v1.0.1](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1)** · Players need `Si-Core-v1.0.1.zip` and `SHA256SUMS.txt`. [Release notes](docs/RELEASE.md)
+## Choose an installation mode
 
-**Upgrading from v1.0.0?** This patch changes how VicePeds builds Lucia’s eyes. Restore Lucia and uninstall the old version before reinstalling. Replacing the executable alone will not apply the fix.
+| Play as | Downloads | Installer |
+| --- | --- | --- |
+| Si as Lucia only | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) | `Install-SiMod.ps1` below |
+| Si and the female Endministrator together | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) + [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | `Install-Dual.ps1` in the [dual guide](docs/DUAL.md) |
+
+Verify each ZIP against `SHA256SUMS.txt` from its own release. [Release notes](docs/RELEASE.md)
+
+**Upgrading** · v1.0.2 adds dual mode and installer safeguards. If you only play as Si and v1.0.1 works for you, you can keep it. Restore the original character, wait for the rebuild and use the old uninstaller before switching.
 
 Original model by [cy174 on Aplaybox](https://www.aplaybox.com/details/model/XDSY7uSnrc9V). Used with permission for this free, non-commercial mod. Please keep the attribution and do not redistribute the model separately. Character © Hypergryph.
 
@@ -24,7 +33,8 @@ Original model by [cy174 on Aplaybox](https://www.aplaybox.com/details/model/XDS
 
 - Some outfits, animations or close-ups may show clipping or briefly revert to Lucia.
 - Mouth shapes follow jaw movement, so individual speech sounds may not match exactly.
-- Custom Jason models may affect facial animation. Keep the original Jason model for the first run.
+- Standalone mode keeps Jason on his original model. Both standalone installers patch the same Importer. Restore the original characters and uninstall the previous mode before switching.
+- Dual mode was tested in the opening scene and during F7 transitions with the Endministrator. Window close can trigger a suspend timeout. Save writes remain unverified. Use an isolated setup and keep backups.
 
 ## Compatibility
 
@@ -42,16 +52,16 @@ We tested offline story mode with the setup below. The installer checks the Impo
 
 ---
 
-## Quick Install
+## Standalone installation · Lucia only
 
 > Use a dedicated VODKA installation for testing, back up your saves, and confirm stock character swapping works in VicePeds first.
 
 ### 1. Download & Verify
 
-Download **`Si-Core-v1.0.1.zip`** and **`SHA256SUMS.txt`** from [v1.0.1 Releases](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.1). Verify the SHA-256 hash matches `SHA256SUMS.txt`, then extract the ZIP into an **empty folder**:
+Download **`Si-Core-v1.0.2.zip`** and **`SHA256SUMS.txt`**. Verify the SHA-256 hash matches `SHA256SUMS.txt`, then extract the ZIP into an **empty folder**.
 
 ```powershell
-Get-FileHash .\Si-Core-v1.0.1.zip -Algorithm SHA256
+Get-FileHash .\Si-Core-v1.0.2.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -81,13 +91,13 @@ powershell -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka $a
 1. Restore Lucia to the stock character in VicePeds and exit the game.
 2. Wait for VicePeds to finish rebuilding: **confirm the builder process has exited and `mods\Custom Characters\loader\places-built.txt` no longer contains `lucia si.character`**.
 3. Switch the launcher runtime back to stock `vodka.exe` and close the launcher.
-4. Open PowerShell in the extracted folder, set `$app` again, and run a dry run followed by uninstall (by default, running without extra flags removes all installed Si components):
+4. Open PowerShell in the extracted folder, set `$app` again, and run a dry run followed by uninstall for the standalone Core package.
 
 ```powershell
 $app = 'D:\Games\VODKA\App'
-powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka $app -DryRun
+powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -CoreOnly -Vodka $app -DryRun
 # Only continue after seeing "Dry run OK. No writes." above:
-powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -Vodka $app
+powershell -ExecutionPolicy Bypass -File .\installer\Uninstall-SiMod.ps1 -CoreOnly -Vodka $app
 ```
 
 The uninstaller verifies every managed file before restoring backups, stops safely if another tool edited a tracked file, and can be safely re-run if interrupted mid-cleanup. Uninstall before upgrading, and recheck compatibility after VODKA updates.
@@ -96,7 +106,7 @@ The uninstaller verifies every managed file before restoring backups, stops safe
 
 ## Developers & Source
 
-Players can skip this section. To audit or rebuild `vodka-si.exe` and `SiFace.asi` from source, download the matching `Si-Source-v1.0.1.zip` and follow [BUILD.md](BUILD.md).
+Players can skip this section. To audit or rebuild `vodka-si.exe` and `SiFace.asi` from source, download the matching `Si-Source-v1.0.2.zip` and follow [BUILD.md](BUILD.md).
 
 - See [Troubleshooting](docs/FAQ.md) or open an issue with redacted logs if you hit errors, missing outfits, or clipping.
 - This is an unofficial, free fan project unaffiliated with Rockstar Games, Take-Two Interactive, Hypergryph, or upstream tool authors.

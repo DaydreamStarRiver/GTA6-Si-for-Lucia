@@ -113,6 +113,9 @@ def check_space(app,paths,sources,entries):
 def install(app,z,group,payload,dry):
     folder=plain(app/('.si-'+group))
     need(not folder.exists(),'Existing installation or recovery data: '+str(folder))
+    if group == "core":
+        for name in (".dual-core", ".endmin-core"):
+            need(not plain(app / name).exists(), "Conflicting character installation: " + name)
     hashes=verify(payload,group)
     paths=layout(app,z,group)
     sources={n:payload/n for n in SLOTS[group]}
@@ -176,10 +179,7 @@ def uninstall(app,z,group,dry,recovery=False):
     need(record['schema']==1 and record['group']==group and Path(record['root'])==app and record['zdd']==str(z)
          and set(record['files'])==set(paths),'Invalid installation record or importer moved')
     if group=='core' and not recovery:
-        for n in ['places.txt','places-built.txt']:
-            f=plain(app/CHAR/'loader'/n)
-            if f.exists():
-                need(not re.search(r'(?im)^lucia\s+si\.character\s*$',f.read_text('utf-8-sig')),'Restore original Lucia in VicePeds and wait for rebuild first')
+        require_restored(app, z, "lucia", "si", record["files"]["Si.character"]["new"])
     for name,path in paths.items():
         old=record['files'][name]['old']
         cur=current(path)
@@ -208,30 +208,90 @@ def uninstall(app,z,group,dry,recovery=False):
     if not any(folder.iterdir()): folder.rmdir()
     print('Restored',group)
 
-def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['install','uninstall','verify','check-installed-voice'])
-    p.add_argument('--app',type=Path)
-    p.add_argument('--payload',type=Path,default=HERE.parent/'payload')
-    p.add_argument('--group',choices=['core','voice','auto'],default='auto')
-    p.add_argument('--dry',action='store_true')
-    a=p.parse_args()
-    auto=a.group=='auto'
-    if a.action=='verify':
-        for group in (['core','voice'] if auto and (a.payload/'voice').exists() else ['core'] if auto else [a.group]):
-            verify(a.payload/group,group)
-        print('Checksums OK')
+from contextlib import contextmanager
+
+def work_dir(app, z):
+    spec = read(app / CHAR / "loader/importer.json")
+    raw = spec.get("env", {}).get("CHARACTERSWAP_WORK") or os.environ.get("CHARACTERSWAP_WORK")
+    work = Path(raw) if raw else z.parents[1] / "work/installer"
+    need(work.is_absolute(), "Importer work directory must be absolute")
+    return plain(work)
+
+@contextmanager
+def importer_lock(app, z, dry):
+    """Use the same byte as VicePeds places.py and install.py, including during rollback."""
+    import msvcrt
+    work = work_dir(app, z)
+    lock = plain(work / "lock")
+    if dry and not lock.exists():
+        yield
         return
-    app=plain(a.app)
-    need(plain(app/'vodka.exe').is_file(),'Specify the folder containing the original vodka.exe')
-    if a.action=='check-installed-voice':
-        bank=plain(app/'SiVoice')
-        state=read(app/'.si-voice/state.json')
-        need(state['phase']=='installed' and all(current(bank/n)==state['files'][n]['new'] for n in VOICE),'Incomplete local bank')
-        check_bank(bank)
-        return
-    tasks=subprocess.check_output([str(Path(os.environ['SystemRoot'])/'System32/tasklist.exe'),'/fo','csv','/nh']).lower()
-    need(b'"' in tasks and not re.search(rb'(?im)^"(vodka[^"]*|game_scarlett_master|customcharacters|vicepeds[^"]*)\.exe"',tasks),'Close the game, launcher and character builder')
+    if not dry:
+        work.mkdir(parents=True, exist_ok=True)
+    with lock.open("r+b" if dry else "a+b") as stream:
+        stream.seek(0, os.SEEK_END)
+        try:
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as exc:
+            raise ValueError("VicePeds Importer busy. Wait for the character rebuild to finish.") from exc
+        try:
+            yield
+        finally:
+            msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+
+def require_restored(app, z, who, character, expected):
+    reason = "Restore original " + who.title() + " in VicePeds and wait for rebuild first"
+    work = work_dir(app, z)
+    root = app / CHAR
+
+    def check_file(name):
+        if not name:
+            return
+        need(isinstance(name, str) and name == Path(name).name and ":" not in name
+             and name.lower().endswith(".character"), reason)
+        need(name.casefold() != character + ".character", reason)
+        path = plain(root / name)
+        need(path.is_file() and sha(path) != expected, reason)
+        with path.open("rb") as stream:
+            header = stream.read(16)
+            size = int.from_bytes(header[12:16], "little")
+            need(header[:8] == b"GTA6CHAR" and 0 < size <= 4*1024*1024, reason)
+            meta = json.loads(stream.read(size))
+            need(str(meta.get("id", "")).casefold() != character, reason)
+
+    for n in ("places.txt", "places-built.txt"):
+        f = plain(root / "loader" / n)
+        if f.exists():
+            for line in f.read_text("utf-8-sig").splitlines():
+                parts = line.strip().split(None, 1)
+                if len(parts) == 2 and parts[0].lower() == who:
+                    check_file(parts[1])
+    f = plain(work / "places.json")
+    if f.exists():
+        mark = read(f).get(who)
+        if mark:
+            need(isinstance(mark, dict) and mark.get("file"), reason)
+            check_file(mark["file"])
+    f = plain(work / "installed.json")
+    if f.exists():
+        active = read(f).get("installed") or {}
+        slot = (active.get("slots") or {}).get(who) or {}
+        # The source copy survives even if the user renames/deletes a .character.
+        label = str(slot.get("name", "")).casefold()
+        need(label != character and not label.startswith(character + " (own proportions)"), reason)
+        src = slot.get("source")
+        if src:
+            need(Path(src).name == src and ":" not in src, reason)
+            glb = plain(work / "sources" / src)
+            if glb.is_file():
+                with glb.open("rb") as stream:
+                    header = stream.read(20)
+                    size = int.from_bytes(header[12:16], "little")
+                    need(header[:4] == b"glTF" and 0 < size <= 16*1024*1024, reason)
+                    extras = json.loads(stream.read(size)).get("asset", {}).get("extras", {})
+                    need(("SiFace04" if who == "lucia" else "EndminFace") not in extras, reason)
+
+def execute(a, app, auto):
     if a.action=='install':
         if a.group=='voice':
             need(plain(app/'vodka-si.exe').is_file() and plain(app/'.si-core/state.json').is_file(),'Core required')
@@ -256,6 +316,36 @@ def main():
         for g in groups: uninstall(app,z if g=='core' else None,g,True)
         if not a.dry:
             for g in groups: uninstall(app,z if g=='core' else None,g,False)
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('action',choices=['install','uninstall','verify','check-installed-voice'])
+    p.add_argument('--app',type=Path)
+    p.add_argument('--payload',type=Path,default=HERE.parent/'payload')
+    p.add_argument('--group',choices=['core','voice','auto'],default='auto')
+    p.add_argument('--dry',action='store_true')
+    a=p.parse_args()
+    auto=a.group=='auto'
+    if a.action=='verify':
+        for group in (['core','voice'] if auto and (a.payload/'voice').exists() else ['core'] if auto else [a.group]):
+            verify(a.payload/group,group)
+        print('Checksums OK')
+        return
+    app=plain(a.app)
+    need(plain(app/'vodka.exe').is_file(),'Specify the folder containing the original vodka.exe')
+    if a.action=='check-installed-voice':
+        bank=plain(app/'SiVoice')
+        state=read(app/'.si-voice/state.json')
+        need(state['phase']=='installed' and all(current(bank/n)==state['files'][n]['new'] for n in VOICE),'Incomplete local bank')
+        check_bank(bank)
+        return
+    tasks=subprocess.check_output([str(Path(os.environ['SystemRoot'])/'System32/tasklist.exe'),'/fo','csv','/nh']).lower()
+    need(b'"' in tasks and not re.search(rb'(?im)^"(vodka[^"]*|game_scarlett_master|customcharacters|vicepeds[^"]*)\.exe"',tasks),'Close the game, launcher and character builder')
+    if a.group == 'voice' or (a.group == 'auto' and a.action == 'uninstall' and not (app/'.si-core').exists()):
+        execute(a, app, auto)
+    else:
+        with importer_lock(app, zdd_path(app), a.dry):
+            execute(a, app, auto)
     print('Dry run OK. No writes.' if a.dry else 'Done.')
 
 if __name__=='__main__':

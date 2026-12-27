@@ -1,6 +1,6 @@
 # Building from Source / 从源码构建
 
-Use the matching **Si-Source-v1.0.1.zip** archive for native rebuilds. The Git repository alone omits the pinned upstream snapshot and model-derived face table. The stock VODKA launcher is installed separately.
+Use the matching **Si-Source-v1.0.2.zip** archive for native rebuilds. The Git repository alone omits the pinned upstream snapshot and model-derived face table. The stock VODKA launcher is installed separately.
 
 ## Rebuild / 重新编译运行时与插件
 
@@ -24,7 +24,7 @@ python -B .\scripts\runtime.py prepare D:\Source\vodka D:\Assets\si.bin D:\Build
 python -B .\scripts\character.py D:\Assets\Si.character D:\Assets\Si-Jaw.glb D:\Build\Si.character
 ```
 
-- `prepare` copies only the files pinned in `scripts/runtime-inputs.json` from a matching VODKA `0.9.0` tree with original line endings. The full-file overlays under `source/vodka`, `source/larp-gpu`, and `source/larp-opus` replace the corresponding paths. The snapshot inside `Si-Source-v1.0.1.zip` is already prepared.
+- `prepare` copies only the files pinned in `scripts/runtime-inputs.json` from a matching VODKA `0.9.0` tree with original line endings. The full-file overlays under `source/vodka`, `source/larp-gpu`, and `source/larp-opus` replace the corresponding paths. The snapshot inside `Si-Source-v1.0.2.zip` is already prepared.
 - `character.py` updates gaze weights and refreshes the embedded character digest. For repacking without modifying the rig, reuse `payload/core/Si.character` from the matching Core archive. Model and face table terms are documented in [CREDITS.md](CREDITS.md).
 
 ## Packaging / 打包发行归档
@@ -45,3 +45,15 @@ Always target a fresh output directory and publish both archives together with `
 2. 运行 `python -B .\tests\test_install.py` 通过安装器回归测试，并将 `Si-Core` 解压到空目录后按 [中文 README](README_zh-CN.md) 预检、安装并单独替换 Lucia。
 3. 检查 VicePeds 回读校验结果与 `SiFace04 mesh=` 日志；如需观察实时权重，可在启动前设置 `SI_FACE_LOG_CSV` 指向临时 CSV 文件（默认不写入日志）。
 4. 在开场近景中确认眨眼、口型与切镜正常；还原原版 Lucia 后执行卸载，确认导入器脚本哈希恢复且原版启动器与用户文件未受影响。
+
+
+## DualRC02 / 组合构建
+
+先按上文生成单人版 Core 和 Source 到一个新目录（下例为 Solo）。再从此版 Source 执行以下两步。输出目录需不存在。配套的女管理员 ZIP 仅用于核对模型。
+
+Generate fresh standalone archives with the root scripts first. From this Source archive, build the dual runtime separately, then merge it with the standalone pair. Supply the matching female Core ZIP. Use new output directories.
+
+~~~powershell
+python -B .\dual\scripts\runtime.py build .\dual\snapshot D:\SDK\ViceHook D:\Build\Dual
+python -B .\dual\scripts\extend.py D:\Build\Solo D:\Build\Dual D:\Downloads\AdminF-Core-v1.0.0-beta.1.zip D:\Build\Combined
+~~~

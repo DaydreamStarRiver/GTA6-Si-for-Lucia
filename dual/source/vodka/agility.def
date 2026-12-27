@@ -1,0 +1,6 @@
+EXPORTS
+  D3D12SDKVersion DATA
+  D3D12SDKPath DATA
+  lab_fp_v2
+  lab_male16
+  si_face_v4

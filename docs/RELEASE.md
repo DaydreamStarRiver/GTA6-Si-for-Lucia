@@ -1,28 +1,31 @@
-本次调整了露西亚的眼部挂件，减少部分近景中原版眼睛与祀的眼睛重叠的情况。其他角色共用的眼部挂件保持原样。
+# 祀 v1.0.2 · 可选双角色模式
 
-**玩家下载**　`Si-Core-v1.0.1.zip` 和 `SHA256SUMS.txt`。本版保留游戏原声，沿用 107 条剧情换装规则、眨眼、视线跟随和口型动画。
+在离线故事模式中，可以让祀与女管理员同场，也可以继续单独使用祀。两种模式均保留游戏原声。
 
-### 从 v1.0.0 升级
+| 模式 | 所需文件 | 使用方式 |
+| --- | --- | --- |
+| 祀替换 Lucia | `Si-Core-v1.0.2.zip` | [单人安装](../README_zh-CN.md)，保留原版 Jason |
+| 祀与女管理员同场 | 祀 Core ＋ [女版 Core v1.0.0-beta.1](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | [双角色安装](DUAL.md)，只解压祀，用 `Install-Dual.ps1` 读取女版 ZIP |
 
-1. 在 VicePeds 里把露西亚切回原版，等角色文件重建完成，再退出游戏。
-2. 在启动器中切回 `vodka.exe` 并关闭启动器。使用 **v1.0.0 的卸载脚本**恢复原文件。
-3. 将新版解压到空目录，按[中文安装指南](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.1/README_zh-CN.md)安装。选用 `vodka-si.exe`，重新选择祀并等待重建。
+请按各自发行页的 `SHA256SUMS.txt` 校验文件。**不要叠装两个单人版。** 切换时请先在 VicePeds 恢复原版角色，退出并等待重建完成，切回 `vodka.exe`，关闭启动器，用旧版附带的卸载脚本还原。安装器会检查重建占用、冲突记录及改名的角色文件。
 
-适用环境为 Windows x64、Xbox 游戏数据 `1.0.2.1`、VODKA `0.9.0` 和 VicePeds Importer `1.0.4`。建议保留原版 Jason。部分换装和过场仍可能穿模或短暂切回露西亚。
-
-<details>
-<summary>English release notes</summary>
-
-This patch adjusts Lucia’s eye attachment to reduce overlap in close-ups. Other characters still use the original shared eye attachment. The model, facial animation plugin, runtime and in-game voices are unchanged.
-
-Download `Si-Core-v1.0.1.zip` and `SHA256SUMS.txt`. To upgrade, restore Lucia in VicePeds, wait for the rebuild and exit the game. Switch back to `vodka.exe`, close the launcher and uninstall with the v1.0.0 scripts. Extract v1.0.1 into an empty folder and follow the [installation guide](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.1/README.md). Select Si again and let VicePeds rebuild the character files.
-
-Use Windows x64, Xbox game data 1.0.2.1, VODKA 0.9.0 and VicePeds Importer 1.0.4. Keep Jason’s original model. Some scenes may still show clipping or briefly switch back to Lucia.
-
-</details>
+已在独立环境验证开场同框、两人面部动画和女管理员的 F7 切换。关闭窗口时出现过挂起超时，尚未验证存档写入。请保留独立备份。
 
 ---
 
-开发者请下载 `Si-Source-v1.0.1.zip`，其中包含重建运行时所需的源码快照和面部数据。[Build instructions](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.1/BUILD.md)
+## Si v1.0.2 · Optional dual mode
 
-原模型由 [cy174 制作，发布于模之屋](https://www.aplaybox.com/details/model/XDSY7uSnrc9V)。角色来自鹰角网络《明日方舟：终末地》。本模组免费发布，请保留署名，勿单独分发模型素材。
+Play as Si alone or pair her with the female Endministrator in offline story mode. Both modes keep the original audio.
+
+| Mode | Files | Setup |
+| --- | --- | --- |
+| Si as Lucia | `Si-Core-v1.0.2.zip` | [Standalone guide](../README.md). Keep the original Jason. |
+| Si and the Endministrator | Si Core + [AdminF Core v1.0.0-beta.1](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | [Dual guide](DUAL.md). Extract only Si and pass the intact AdminF ZIP to `Install-Dual.ps1`. |
+
+Verify each ZIP with `SHA256SUMS.txt` from its own release. **Do not stack the standalone installers.** Restore the original characters, exit and wait for the rebuild. Switch back to `vodka.exe`, close the launcher and use the previous uninstaller before switching. The installer checks for active rebuilds, conflicting records and renamed characters.
+
+The opening scene, both facial drivers and F7 transitions with the Endministrator were tested in isolation. Window close can trigger a suspend timeout. Save writes remain unverified. Keep independent backups.
+
+[开发者构建指南 / Build guide](../BUILD.md) · `Si-Source-v1.0.2.zip` · [模型署名 / Model credits](../CREDITS.md)
+
+[祀 / Si](https://www.aplaybox.com/details/model/XDSY7uSnrc9V) · [女管理员 / Female Endministrator](https://www.aplaybox.com/details/model/jEku8mg1zrSn) · cy174 · *Arknights: Endfield* © Hypergryph

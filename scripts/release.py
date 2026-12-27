@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,hashlib,json,re,sys,zipfile
 import runtime
 ROOT=runtime.ROOT
-VERSION='v1.0.1'
+VERSION='v1.0.2'
 sys.path.insert(0,str(ROOT/'installer'))
 import manage as m
 
