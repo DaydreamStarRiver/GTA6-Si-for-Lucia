@@ -2,11 +2,15 @@
 
 ### 找不到安装脚本 / Missing Install-SiMod.ps1
 
-请完整解压 `Si-Core-v1.0.3.zip`，打开其中的 `installer` 文件夹，在地址栏输入 `powershell` 后回车。运行 `Test-Path .\Install-SiMod.ps1` 应返回 `True`。如果只有 `SHA256SUMS.txt`，还需要下载 Core 包。双角色请改用 `Install-Dual.ps1`。
+请完整解压 `Si-Core-v1.0.3.zip`，打开其中的 `installer` 文件夹，在地址栏输入 `powershell` 后回车。运行 `Test-Path .\Install-SiMod.ps1` 应返回 `True`。如果只有 `SHA256SUMS.txt`，还需要下载 Core 包。此步骤仅适用于祀单人模式。
 
-Extract all of `Si-Core-v1.0.3.zip`. Open its `installer` folder, type `powershell` in the address bar and press Enter. `Test-Path .\Install-SiMod.ps1` should return `True`. The checksum list alone contains no installer. Use `Install-Dual.ps1` for dual mode.
+Extract all of `Si-Core-v1.0.3.zip`. Open its `installer` folder, type `powershell` in the address bar and press Enter. `Test-Path .\Install-SiMod.ps1` should return `True`. The checksum list alone contains no installer. These steps are for Si alone.
 
-**双角色问题 / Dual mode**　核对 `vodka-dual.exe`、两个角色和三个插件，见[双人指南 / check both assignments and all three plugins](DUAL.md)。下文为单人模式。 / The following steps cover standalone mode.
+### 双角色参数不识别 / Unknown dual installer option
+
+`-SiZip` 只能由男版 AdminM 的 `Install-Dual.ps1` 接收，`-AdminZip` 只能由祀包的同名脚本接收。请回到正确的解压目录，按[双角色指南](DUAL.md)预检。下文为祀单人模式。
+
+Run AdminM’s `Install-Dual.ps1` with `-SiZip` for the male pairing. Run Si’s `Install-Dual.ps1` with `-AdminZip` for the female pairing. Check your folder and follow the [dual guide](DUAL.md). The remaining steps cover Si alone.
 
 ### 换了模型，但眼睛和嘴不动 / Model loads without facial animation
 

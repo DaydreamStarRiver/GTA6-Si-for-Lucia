@@ -1,26 +1,57 @@
-# 祀与女管理员同场 / Dual characters
+# 祀与管理员同场 / Si with either Endministrator
 
-**[Si Core v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3)**　[中文单人指南](../README_zh-CN.md) · [Si only](../README.md) · [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2)
+[祀 / Si v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [男管理员 / AdminM beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/adminm-v1.0.0-beta.2) · [女管理员 / AdminF beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) · [中文首页](../README_zh-CN.md) · [English](../README.md)
 
-**已有女管 beta.1 的玩家可以直接沿用原 ZIP。** 祀 v1.0.3 同时接受官方 AdminF beta.1 和 beta.2。双角色安装器仅提取模型，运行时与插件都来自祀包。男管 beta.1 仍需 VODKA 0.9.0、祀 v1.0.2 和男管自带的双角色安装器。
+**VODKA Continued 1.1.3** · 选一行，下载对应的两个 Core 包。两个安装器同名，解压的包决定你用哪一个。
 
-**Already have AdminF beta.1?** Use its original ZIP. Si v1.0.3 accepts both published AdminF archives. Only the character is imported. Si supplies the runtime and plugins. AdminM beta.1 still requires VODKA 0.9.0, Si v1.0.2 and the AdminM dual installer.
+Choose one row and download both Core archives. The two installers share a filename. Run the one in the package you extract.
 
-先按各自发行页的 `SHA256SUMS.txt` 校验两个 ZIP。 / Check each ZIP against the checksums on its own release page.
+| 组合 / Pair | 只解压 / Extract only | 保留原包 / Keep intact | 参数 / Option | Jason |
+| --- | --- | --- | --- | --- |
+| 祀 + 男版 / Male | `AdminM-Core-v1.0.0-beta.2.zip` | `Si-Core-v1.0.3.zip` | `-SiZip` | `Endmin.character` |
+| 祀 + 女版 / Female | `Si-Core-v1.0.3.zip` | `AdminF-Core-v1.0.0-beta.2.zip` | `-AdminZip` | `AdminF.character` |
 
-本模式同时替换 Lucia 和 Jason。使用对应的 Si Core 解压目录及未修改的 `AdminF-Core-v1.0.0-beta.2.zip`。管理员包保持压缩状态，安装器只取其中的女版角色文件。保留原声，暂不支持面罩切换。切勿运行两个单人安装器。
+已有旧包也可复用。男版 beta.2 可读取祀 v1.0.2 的原 ZIP，祀 v1.0.3 可读取女版 beta.1 的原 ZIP。安装器只从第二份 ZIP 取角色文件。请勿重压、混用内核或叠装两份单人包。
 
-This mode pairs Si as Lucia with the female Endministrator as Jason. Extract Si Core only. Keep the exact AdminF Core ZIP intact. The installer reads only its character file after validating the ZIP. Original audio stays in place. No mask toggle. Do not run either standalone installer in dual mode.
+AdminM beta.2 also accepts the original Si v1.0.2 ZIP. Si v1.0.3 also accepts the original AdminF beta.1 ZIP. The installer reads only the character from the second archive. Keep that ZIP intact, use the bundled runtime and avoid stacking standalone installations.
 
 ## 准备 / Before you start
 
-- 按主指南准备 VODKA Continued 1.1.3、游戏 1.0.2.1、VicePeds Importer 1.0.4 和加载器。请用独立 App、独立导入器和测试数据，预留至少 15 GiB 用于重建。关闭游戏、启动器与构建工具。
-- 若已安装单人版，先在 VicePeds 恢复原版角色，退出并等待重建完成。切回 `vodka-continued.exe`，关闭启动器，使用原安装器卸载。不要删除备份目录。
-- Follow the main guide for dependencies. Use a dedicated App and Importer, isolated data and at least 15 GiB of free space for rebuilding. Close the game, launcher and builder. Restore original characters in VicePeds before switching modes, exit, wait for the rebuild, switch to `vodka-continued.exe`, close the launcher and remove the previous mod with its own uninstaller.
+**中文**
+
+1. 按[首页](../README_zh-CN.md)准备游戏数据 1.0.2.1、VicePeds Importer 1.0.4 及依赖。保留 Continued 1.1.3 配套的 `shader-replace`，使用独立 App、导入器和测试存档，预留至少 15 GiB。按各自发行页的 `SHA256SUMS.txt` 分别校验两个 ZIP。
+2. 切换模式前，在 VicePeds 还原所有主角，退出并等重建结束。切回原版内核，关闭启动器，用上次安装时的包卸载。安装前关闭游戏、启动器与角色构建工具。
+
+**English**
+
+1. Check the [requirements](../README.md) for game data 1.0.2.1, VicePeds Importer 1.0.4 and dependencies. Keep the matching `shader-replace` folder. Use a dedicated App, Importer and test saves with at least 15 GiB free. Verify each ZIP against its own release’s `SHA256SUMS.txt`.
+2. Before switching modes, restore all original characters in VicePeds, exit and wait for the rebuild. Select the stock runtime, close the launcher and uninstall with the previous package. Close the game, launcher and builder before installing.
 
 ## 安装 / Install
 
-在解压后的 Si Core 目录打开 PowerShell，改成自己的路径。先预检，成功后在同一窗口安装。 / In the extracted Si Core folder, edit these paths and run the preflight first.
+只运行对应组合的命令。在解压后能看到 `installer` 和 `payload` 的目录打开 PowerShell，替换示例路径。复用旧 ZIP 时，请把示例文件名也换成实际版本。`$app` 指向包含 `vodka-continued.exe` 与 `mods` 的目录。
+
+Run only the section for your pairing. Open PowerShell in the extracted folder containing `installer` and `payload`. Replace the example paths, including the ZIP filename if you are reusing an older archive. Point `$app` to the folder containing `vodka-continued.exe` and `mods`.
+
+### 男版 / AdminM
+
+在男版目录预检，`-SiZip` 指向祀的压缩包。 / In the AdminM folder, pass the Si ZIP to `-SiZip`.
+
+~~~powershell
+$app = 'D:\Test\VODKA\App'
+$si = 'D:\Downloads\Si-Core-v1.0.3.zip'
+powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Install-Dual.ps1 -Vodka $app -SiZip $si -DryRun
+~~~
+
+看到 `Dry run OK. No writes.` 后，在同一窗口安装。 / Continue in the same window only after that message.
+
+~~~powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Install-Dual.ps1 -Vodka $app -SiZip $si
+~~~
+
+### 女版 / AdminF
+
+在祀的目录预检，`-AdminZip` 指向女版压缩包。 / In the Si folder, pass the AdminF ZIP to `-AdminZip`.
 
 ~~~powershell
 $app = 'D:\Test\VODKA\App'
@@ -28,34 +59,43 @@ $admin = 'D:\Downloads\AdminF-Core-v1.0.0-beta.2.zip'
 powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Install-Dual.ps1 -Vodka $app -AdminZip $admin -DryRun
 ~~~
 
-仅在预检成功后执行 / After the preflight succeeds
+看到 `Dry run OK. No writes.` 后，在同一窗口安装。 / Continue in the same window only after that message.
 
 ~~~powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Install-Dual.ps1 -Vodka $app -AdminZip $admin
 ~~~
 
-启动 `vodka-dual.exe`，在 VicePeds 分别指定下表中的两个文件，按提示退出。等待两位角色都重建完毕后重新启动。第一人称只用 VODKA 的 F7。
+## 启用与排查 / Activate and troubleshoot
 
-Launch `vodka-dual.exe`, assign both characters in VicePeds, exit as prompted and wait for both rebuilds to finish before restarting. Use only VODKA F7 for first person.
+**中文**
 
-| 槽位 / Slot | 选择 / Selection |
-| --- | --- |
-| Lucia | `Si.character` |
-| Jason | `AdminF.character` |
+1. 启动器选择 `vodka-dual.exe`。在 VicePeds 中将 Lucia 设为 `Si.character`，Jason 按上表选择。按提示退出，等待两人重建完毕再启动。仅男版支持用 `\` 摘戴面罩。
+2. 如果只有外观、脸不动，检查当前内核和 `mods` 下的 `SiFace.asi`、`Endmin.asi`、`HeadCam.asi`。第一人称只使用 VODKA 的 F7。
 
-## 还原 / Remove
+**English**
 
-先恢复两位主角，退出并等重建结束。切回 `vodka-continued.exe`，关闭启动器。先预检，通过后再卸载。保留 `.dual-core` 直至卸载完成。
+1. Select `vodka-dual.exe` in the launcher. In VicePeds assign `Si.character` to Lucia and the file listed under Jason to his slot. Exit when prompted and wait for both characters to rebuild before restarting. Press `\` to toggle the mask on AdminM only.
+2. For a static face, check the selected runtime and look for `SiFace.asi`, `Endmin.asi` and `HeadCam.asi` in `mods`. Use only VODKA F7 for first person.
 
-Restore both original characters, exit and wait for completion. Select `vodka-continued.exe` and close the launcher. Keep `.dual-core` intact until removal finishes. Use the second command only if the first succeeds.
+## 卸载 / Remove
+
+先按准备步骤还原两位主角并完成重建。切回 `vodka-continued.exe` 并关闭启动器。**男版从 AdminM 目录卸载，女版从祀目录卸载。** 保留 `.dual-core` 直至卸载完成。
+
+Restore both original characters and wait for the rebuild. Select `vodka-continued.exe` and close the launcher. **Use the AdminM folder for the male pairing and the Si folder for the female pairing.** Keep `.dual-core` until removal finishes.
 
 ~~~powershell
+$app = 'D:\Test\VODKA\App'
 powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Uninstall-Dual.ps1 -Vodka $app -DryRun
+~~~
+
+预检成功后再卸载。 / Run only after a successful preflight.
+
+~~~powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Uninstall-Dual.ps1 -Vodka $app
 ~~~
 
-## 范围 / Scope
+## 已知限制 / Limitations
 
-双角色共用图集，近景清晰度可能与单人模式不同。五元音由下颌运动混合，未逐音素同步。未全面验证驾驶、战斗及所有剧情服装。早期环境关闭时有挂起超时记录，存档完整性尚未验证，请保留独立备份。
+双角色共用图集，近景清晰度可能与单人模式不同。口型根据下颌运动估算。驾驶、战斗和剧情换装未全面验证。关窗时出现过挂起超时，存档完整性未经验证，请保留独立备份。
 
-Both characters share an atlas, so close-ups may differ from standalone mode. Vowels follow jaw motion. Driving, combat and every story outfit have not been exhaustively tested. Earlier builds showed a suspend timeout on exit. Save integrity remains unverified. Keep independent backups.
+The shared atlas can reduce detail in close-ups. Mouth shapes follow jaw movement. Driving, combat and story outfits have limited test coverage. Closing the window has triggered suspend timeouts. Save integrity is unverified. Keep separate backups.

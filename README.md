@@ -2,20 +2,29 @@
 
 **English** · [简体中文](README_zh-CN.md) · [Download v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
 
-> **Dual mode** · Play as Si (Lucia) and the female Endministrator (Jason) together. Keep the [AdminF v1.0.0-beta.2 Core ZIP](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) intact and follow the [dual guide](docs/DUAL.md). For Si alone, follow the standalone steps below. Choose one mode.
-
 Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears in free roam and story cutscenes, with facial animation driven by the original performance. The game’s audio stays intact.
 
 | In-Game Outfit & Cutscene | Real-Time Eyes & Mouth Animation |
 | :---: | :---: |
 | ![In-game character preview](media/preview-outfit.jpg) | ![Real-time facial animation preview](media/preview-face.jpg) |
 
-## Choose an installation mode
+## Downloads for VODKA Continued 1.1.3
 
-| Play as | Downloads | Installer |
-| --- | --- | --- |
-| Si as Lucia only | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | `Install-SiMod.ps1` below |
-| Si and the female Endministrator together | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) + [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | `Install-Dual.ps1` in the [dual guide](docs/DUAL.md) |
+[Si v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [Male Endministrator · AdminM beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/adminm-v1.0.0-beta.2) · [Female Endministrator · AdminF beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2)
+
+Choose one row and download the **Core** archives it lists. Extract only the first package. Use the script in its `installer` folder and leave the second ZIP intact for dual mode.
+
+| Characters | Extract | Keep zipped | Script and option | Launch |
+| --- | --- | --- | --- | --- |
+| Si | [Si](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | — | `Install-SiMod.ps1 -CoreOnly` | `vodka-si.exe` |
+| Male Endministrator | [AdminM](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/adminm-v1.0.0-beta.2) | — | `Install-EndminMod.ps1` | `vodka-endmin.exe` |
+| Female Endministrator | [AdminF](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | — | `Install-AdminF.ps1` | `vodka-AdminF.exe` |
+| Si + male | **[AdminM](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/adminm-v1.0.0-beta.2)** | [Si](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | `Install-Dual.ps1 -SiZip` | `vodka-dual.exe` |
+| Si + female | **[Si](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3)** | [AdminF](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | `Install-Dual.ps1 -AdminZip` | `vodka-dual.exe` |
+
+[Dual setup and removal](docs/DUAL.md) · [Standalone Endministrator setup and screenshots](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/blob/main/README.md)
+
+The two `Install-Dual.ps1` scripts take different arguments. Follow the guide for paths and run `-DryRun` first. Both Endministrators use Jason’s slot, so choose only one.
 
 Verify each ZIP against `SHA256SUMS.txt` from its own release. [Release notes](docs/RELEASE.md)
 
@@ -33,8 +42,8 @@ Original model by [cy174 on Aplaybox](https://www.aplaybox.com/details/model/XDS
 
 - Some outfits, animations or close-ups may show clipping or briefly revert to Lucia.
 - Mouth shapes follow jaw movement, so individual speech sounds may not match exactly.
-- Standalone mode keeps Jason on his original model. Both standalone installers patch the same Importer. Restore the original characters and uninstall the previous mode before switching.
-- Dual mode was tested in the opening scene and during F7 transitions with the Endministrator. Window close can trigger a suspend timeout. Save writes remain unverified. Use an isolated setup and keep backups.
+- Si alone keeps Jason on his original model. All three standalone installers patch the same Importer. Restore the original characters and uninstall the previous mode before switching.
+- Both pairings were tested in the opening scene. F7 transitions were tested in game with AdminF. AdminM beta.2 mesh hiding and restoration were tested offline. Window close can trigger a suspend timeout. Save writes remain unverified. Use an isolated setup and keep backups.
 
 ## Compatibility
 

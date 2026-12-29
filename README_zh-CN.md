@@ -2,20 +2,29 @@
 
 [English](README.md) · **简体中文** · [下载 v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [常见问题](docs/FAQ.md) · [构建指南](BUILD.md) · [署名与许可](CREDITS.md)
 
-> **双角色模式**　可同时用祀替换 Lucia、女管理员替换 Jason。请另取[女管理员 v1.0.0-beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2)，保留 ZIP，按[双角色安装指南](docs/DUAL.md)操作。只玩祀则沿用下方单人步骤。两个入口二选一。
-
 在《GTA VI》故事模式中，用《明日方舟：终末地》的祀替换 Lucia。自由探索和剧情过场保留游戏原声，角色会随对白改变口型。
 
 | 实机外观与过场效果 | 实时眨眼、视线与口型动画 |
 | :---: | :---: |
 | ![实机角色外观](media/preview-outfit.jpg) | ![实时面部与眼部动画](media/preview-face.jpg) |
 
-## 选择安装模式
+## 下载与安装 · VODKA Continued 1.1.3
 
-| 玩法 | 下载 | 安装入口 |
-| --- | --- | --- |
-| 只替换 Lucia | [祀 Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | 下方 `Install-SiMod.ps1` |
-| 祀和女管理员同时登场 | [祀 Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) ＋ [女管理员 Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | [双角色指南](docs/DUAL.md)中的 `Install-Dual.ps1` |
+[祀 Si v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [男管理员 AdminM beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/adminm-v1.0.0-beta.2) · [女管理员 AdminF beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2)
+
+按表格选一种玩法，下载对应的 **Core** 包。从解压后的 `installer` 目录运行对应脚本。双角色模式的另一份 ZIP 保持原样。
+
+| 玩法 | 解压 | 保留 ZIP | 安装脚本及参数 | 启动程序 |
+| --- | --- | --- | --- | --- |
+| 祀 | [Si](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | — | `Install-SiMod.ps1 -CoreOnly` | `vodka-si.exe` |
+| 男管理员 | [AdminM](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/adminm-v1.0.0-beta.2) | — | `Install-EndminMod.ps1` | `vodka-endmin.exe` |
+| 女管理员 | [AdminF](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | — | `Install-AdminF.ps1` | `vodka-AdminF.exe` |
+| 祀 + 男管理员 | **[AdminM](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/adminm-v1.0.0-beta.2)** | [Si](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | `Install-Dual.ps1 -SiZip` | `vodka-dual.exe` |
+| 祀 + 女管理员 | **[Si](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3)** | [AdminF](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | `Install-Dual.ps1 -AdminZip` | `vodka-dual.exe` |
+
+[双角色安装与卸载](docs/DUAL.md) · [管理员单人安装与实机截图](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/blob/main/README_zh-CN.md)
+
+两份 `Install-Dual.ps1` 同名，参数不同。请按指南填写路径，先用 `-DryRun` 预检。男女管理员共用 Jason 的位置，只能选一位。
 
 每份 ZIP 用对应发行页的 `SHA256SUMS.txt` 校验。[版本说明](docs/RELEASE.md)
 
@@ -33,8 +42,8 @@
 
 - 部分换装、特殊动作或近距离镜头下可能穿模，或暂时显示原版 Lucia。
 - 口型根据下颌运动估算，无法精确对应每个音素。
-- 单人模式保留原版 Jason。两个单人安装器会修改同一套导入脚本，禁止叠装。切换模式前必须先恢复原版角色并用旧安装器卸载。
-- 双角色模式已验证开场同框和女管理员 F7 往返。关闭窗口时出现过挂起超时，存档写入未验证。请使用独立环境并备份存档。
+- 只安装祀时保留原版 Jason。各单人安装器会修改同一套导入脚本，禁止叠装。切换模式前必须先恢复原版角色并用旧安装器卸载。
+- 男女版都已验证开场同框和表情。女版实测了 F7 往返，男版 beta.2 在离线测试中验证了第一人称网格隐藏和恢复。关闭窗口时出现过挂起超时，存档写入未验证。请使用独立环境并备份存档。
 
 ## 兼容性
 
