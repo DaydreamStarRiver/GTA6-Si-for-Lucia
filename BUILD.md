@@ -59,5 +59,5 @@ Generate fresh standalone archives with the root scripts first. From this Source
 
 ~~~powershell
 python -B .\dual\scripts\runtime.py build .\dual\snapshot D:\SDK\ViceHook D:\Build\Dual
-python -B .\dual\scripts\extend.py D:\Build\Solo D:\Build\Dual D:\Downloads\AdminF-Core-v1.0.0-beta.1.zip D:\Build\Combined
+python -B .\dual\scripts\extend.py D:\Build\Solo D:\Build\Dual D:\Downloads\AdminF-Core-v1.0.0-beta.2.zip D:\Build\Combined
 ~~~

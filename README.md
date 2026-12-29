@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README_zh-CN.md) · [Download v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
 
-> **Dual mode** · Play as Si (Lucia) and the female Endministrator (Jason) together. Keep the [AdminF v1.0.0-beta.1 Core ZIP](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) intact and follow the [dual guide](docs/DUAL.md). For Si alone, follow the standalone steps below. Choose one mode.
+> **Dual mode** · Play as Si (Lucia) and the female Endministrator (Jason) together. Keep the [AdminF v1.0.0-beta.2 Core ZIP](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) intact and follow the [dual guide](docs/DUAL.md). For Si alone, follow the standalone steps below. Choose one mode.
 
 Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears in free roam and story cutscenes, with facial animation driven by the original performance. The game’s audio stays intact.
 
@@ -15,7 +15,7 @@ Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears
 | Play as | Downloads | Installer |
 | --- | --- | --- |
 | Si as Lucia only | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | `Install-SiMod.ps1` below |
-| Si and the female Endministrator together | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) + [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | `Install-Dual.ps1` in the [dual guide](docs/DUAL.md) |
+| Si and the female Endministrator together | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) + [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | `Install-Dual.ps1` in the [dual guide](docs/DUAL.md) |
 
 Verify each ZIP against `SHA256SUMS.txt` from its own release. [Release notes](docs/RELEASE.md)
 

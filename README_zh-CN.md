@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [下载 v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [常见问题](docs/FAQ.md) · [构建指南](BUILD.md) · [署名与许可](CREDITS.md)
 
-> **双角色模式**　可同时用祀替换 Lucia、女管理员替换 Jason。请另取[女管理员 v1.0.0-beta.1](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1)，保留 ZIP，按[双角色安装指南](docs/DUAL.md)操作。只玩祀则沿用下方单人步骤。两个入口二选一。
+> **双角色模式**　可同时用祀替换 Lucia、女管理员替换 Jason。请另取[女管理员 v1.0.0-beta.2](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2)，保留 ZIP，按[双角色安装指南](docs/DUAL.md)操作。只玩祀则沿用下方单人步骤。两个入口二选一。
 
 在《GTA VI》故事模式中，用《明日方舟：终末地》的祀替换 Lucia。自由探索和剧情过场保留游戏原声，角色会随对白改变口型。
 
@@ -15,7 +15,7 @@
 | 玩法 | 下载 | 安装入口 |
 | --- | --- | --- |
 | 只替换 Lucia | [祀 Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | 下方 `Install-SiMod.ps1` |
-| 祀和女管理员同时登场 | [祀 Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) ＋ [女管理员 Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | [双角色指南](docs/DUAL.md)中的 `Install-Dual.ps1` |
+| 祀和女管理员同时登场 | [祀 Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) ＋ [女管理员 Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2) | [双角色指南](docs/DUAL.md)中的 `Install-Dual.ps1` |
 
 每份 ZIP 用对应发行页的 `SHA256SUMS.txt` 校验。[版本说明](docs/RELEASE.md)
 

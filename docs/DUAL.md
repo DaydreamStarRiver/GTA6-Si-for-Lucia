@@ -1,10 +1,14 @@
 # 祀与女管理员同场 / Dual characters
 
-**[Si Core v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · DualRC02**　[中文单人指南](../README_zh-CN.md) · [Si only](../README.md) · [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1)
+**[Si Core v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3)**　[中文单人指南](../README_zh-CN.md) · [Si only](../README.md) · [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.2)
+
+**已有女管 beta.1 的玩家可以直接沿用原 ZIP。** 祀 v1.0.3 同时接受官方 AdminF beta.1 和 beta.2。双角色安装器仅提取模型，运行时与插件都来自祀包。男管 beta.1 仍需 VODKA 0.9.0、祀 v1.0.2 和男管自带的双角色安装器。
+
+**Already have AdminF beta.1?** Use its original ZIP. Si v1.0.3 accepts both published AdminF archives. Only the character is imported. Si supplies the runtime and plugins. AdminM beta.1 still requires VODKA 0.9.0, Si v1.0.2 and the AdminM dual installer.
 
 先按各自发行页的 `SHA256SUMS.txt` 校验两个 ZIP。 / Check each ZIP against the checksums on its own release page.
 
-本模式同时替换 Lucia 和 Jason。使用对应的 Si Core 解压目录及未修改的 `AdminF-Core-v1.0.0-beta.1.zip`。管理员包保持压缩状态，安装器只取其中的女版角色文件。保留原声，暂不支持面罩切换。切勿运行两个单人安装器。
+本模式同时替换 Lucia 和 Jason。使用对应的 Si Core 解压目录及未修改的 `AdminF-Core-v1.0.0-beta.2.zip`。管理员包保持压缩状态，安装器只取其中的女版角色文件。保留原声，暂不支持面罩切换。切勿运行两个单人安装器。
 
 This mode pairs Si as Lucia with the female Endministrator as Jason. Extract Si Core only. Keep the exact AdminF Core ZIP intact. The installer reads only its character file after validating the ZIP. Original audio stays in place. No mask toggle. Do not run either standalone installer in dual mode.
 
@@ -20,7 +24,7 @@ This mode pairs Si as Lucia with the female Endministrator as Jason. Extract Si 
 
 ~~~powershell
 $app = 'D:\Test\VODKA\App'
-$admin = 'D:\Downloads\AdminF-Core-v1.0.0-beta.1.zip'
+$admin = 'D:\Downloads\AdminF-Core-v1.0.0-beta.2.zip'
 powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Install-Dual.ps1 -Vodka $app -AdminZip $admin -DryRun
 ~~~
 

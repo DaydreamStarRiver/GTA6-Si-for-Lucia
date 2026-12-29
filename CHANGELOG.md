@@ -2,6 +2,7 @@
 
 ## 1.0.3 · VODKA Continued Support
 
+- Dual mode accepts both original AdminF beta.1 and beta.2 ZIPs and verifies the character digest.
 - Rebased the standalone and dual runtimes on VODKA Continued 1.1.3. Keep v1.0.2 on the older 0.9.0 setup.
 - Both installers and the Importer recognize `vodka-continued.exe`. The stock runtime stays in place.
 - Added `Check-Si.cmd` for a read-only standalone install check. See [troubleshooting](docs/FAQ.md) for missing installer files.
