@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/'installer/dual'))
 import manage as m
 WRAPPERS=['installer/Install-Dual.ps1','installer/Uninstall-Dual.ps1','installer/dual/manage.py','installer/dual/patch_importer.py','installer/dual/pair.py']
 DOCS=['README.md','README_zh-CN.md','BUILD.md','CHANGELOG.md','CREDITS.md','THIRD_PARTY_NOTICES.md','docs/FAQ.md','docs/RELEASE.md','docs/DUAL.md']
-VERSION='v1.0.2'
+VERSION='v1.0.3'
 def package(solo,build,admin,dest):
     import runtime
     snap=DUAL/'snapshot'

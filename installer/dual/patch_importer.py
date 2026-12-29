@@ -28,7 +28,7 @@ def plan(zdd,src):
                 'if worn.search(names.get(at, "")) or (si and target == "lucia" and kid in SI_ITEMS and names.get(at) == SI_ITEMS[kid]):')
             data=replace(data,'if __name__ == "__main__":',(src/'si_items.py.inc').read_text('utf8')+'\n\nif __name__ == "__main__":')
         elif name=='install.py':
-            data=replace(data,'("vodka.exe", "game_scarlett_master.exe")','("vodka.exe", "vodka-dual.exe", "game_scarlett_master.exe")')
+            data=replace(data,'("vodka.exe", "game_scarlett_master.exe")','("vodka.exe", "vodka-continued.exe", "vodka-dual.exe", "game_scarlett_master.exe")')
         else:
             data=(src/name).read_text('utf8')
         out[name]=data.encode()

@@ -23,3 +23,5 @@ release/
 __pycache__/
 .DS_Store
 Thumbs.db
+/snapshot/
+/dual/snapshot/

@@ -1,6 +1,6 @@
 # Si for Lucia
 
-**English** · [简体中文](README_zh-CN.md) · [Download v1.0.2](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
+**English** · [简体中文](README_zh-CN.md) · [Download v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · [Troubleshooting](docs/FAQ.md) · [Build guide](BUILD.md) · [Credits](CREDITS.md)
 
 > **Dual mode** · Play as Si (Lucia) and the female Endministrator (Jason) together. Keep the [AdminF v1.0.0-beta.1 Core ZIP](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) intact and follow the [dual guide](docs/DUAL.md). For Si alone, follow the standalone steps below. Choose one mode.
 
@@ -14,12 +14,12 @@ Play as Si from *Arknights: Endfield* in Lucia’s place in *GTA VI*. Si appears
 
 | Play as | Downloads | Installer |
 | --- | --- | --- |
-| Si as Lucia only | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) | `Install-SiMod.ps1` below |
-| Si and the female Endministrator together | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) + [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | `Install-Dual.ps1` in the [dual guide](docs/DUAL.md) |
+| Si as Lucia only | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) | `Install-SiMod.ps1` below |
+| Si and the female Endministrator together | [Si Core](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) + [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | `Install-Dual.ps1` in the [dual guide](docs/DUAL.md) |
 
 Verify each ZIP against `SHA256SUMS.txt` from its own release. [Release notes](docs/RELEASE.md)
 
-**Upgrading** · v1.0.2 adds dual mode and installer safeguards. If you only play as Si and v1.0.1 works for you, you can keep it. Restore the original character, wait for the rebuild and use the old uninstaller before switching.
+**Upgrading** · Use v1.0.3 with VODKA Continued 1.1.3. For VODKA 0.9.0 keep [v1.0.2](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2). Restore the original characters in VicePeds, wait for the rebuild, select your previous stock runtime, close the launcher and use the old uninstaller before switching.
 
 Original model by [cy174 on Aplaybox](https://www.aplaybox.com/details/model/XDSY7uSnrc9V). Used with permission for this free, non-commercial mod. Please keep the attribution and do not redistribute the model separately. Character © Hypergryph.
 
@@ -45,7 +45,7 @@ We tested offline story mode with the setup below. The installer checks the Impo
 | Component | Tested / Required Version | Notes |
 |---|---|---|
 | Game Data | Xbox `1.0.2.1` | Offline single-player |
-| Runtime | [VODKA](https://github.com/skuza-oss/vodka) `0.9.0` | Stock `vodka.exe` is never overwritten |
+| Runtime | [VODKA Continued](https://codefloe.com/ClemEsBot1/vodka-continued/releases/tag/vodka-continued-1.1.3) `1.1.3` | Stock `vodka-continued.exe` is never overwritten |
 | Hook & Loaders | [ViceHook](https://github.com/0x000NULL/vicehook), Custom Characters, [vicerpf-modloader](https://github.com/0x000NULL/vicerpf-modloader) | Must already work with stock characters |
 | Character Pipeline | [VicePeds](https://github.com/FrosttysBots/VicePeds) + Importer `1.0.4` (with `Pillow`) | Requires unmodified Importer `1.0.4` baseline scripts |
 | OS & Tooling | Windows 10/11 x64, PowerShell 5.1 / 7, Python 3.11+ | Use `-Python` to pick an interpreter; reserve several GB free for initial archive build |
@@ -58,27 +58,43 @@ We tested offline story mode with the setup below. The installer checks the Impo
 
 ### 1. Download & Verify
 
-Download **`Si-Core-v1.0.2.zip`** and **`SHA256SUMS.txt`**. Verify the SHA-256 hash matches `SHA256SUMS.txt`, then extract the ZIP into an **empty folder**.
+Download **`Si-Core-v1.0.3.zip`** and **`SHA256SUMS.txt`**. Verify the SHA-256 hash matches `SHA256SUMS.txt`, then extract the ZIP into an **empty folder**.
 
 ```powershell
-Get-FileHash .\Si-Core-v1.0.2.zip -Algorithm SHA256
+Get-FileHash .\Si-Core-v1.0.3.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
 ### 2. Dry Run & Install
 
-Close the game, launcher, and character builder. Open PowerShell in the extracted folder, set `$app` to the directory containing stock `vodka.exe` and `mods`, and **confirm `Dry run OK. No writes.` before running the install**:
+Double-click `Check-Si.cmd` in the extracted folder and drag `vodka-continued.exe` into the window for a read-only standalone check. The commands below also work.
+
+Close the game, launcher and character builder. In File Explorer, open the extracted folder where you can see **both** `installer` and `payload`. Click the address bar, type `powershell` and press Enter.
+
+Check the script path first. If it prints `False`, open the next folder inside the extracted ZIP and check again. Do not run this from the ZIP preview. `SHA256SUMS.txt` is only for checking the download.
 
 ```powershell
-$app = 'D:\Games\VODKA\App'
-powershell -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka $app -CoreOnly -DryRun
-# Only continue after seeing "Dry run OK. No writes." above:
-powershell -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka $app -CoreOnly
+Test-Path -LiteralPath .\installer\Install-SiMod.ps1 -PathType Leaf
 ```
+
+Continue only if the result was `True`. Paste the full path to the folder containing the original game runtime and `mods` when prompted.
+
+```powershell
+$app = (Read-Host 'VODKA folder').Trim().Trim('"')
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka "$app" -CoreOnly -DryRun
+```
+
+Wait for `Dry run OK. No writes.` and run the install command in the same window.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka "$app" -CoreOnly
+```
+
+**Version note** · Keep the stock Continued 1.1.3 `shader-replace` directory. Use the default compatibility renderer. Folder detection alone cannot confirm a version match. Leave the stock EXE under its original name.
 
 ### 3. Select Runtime & Enable In-Game
 
-1. In your launcher, switch the runtime path to **`vodka-si.exe`** in the same folder. (Your original `vodka.exe`, settings, key bindings, and saves stay untouched; launching stock `vodka.exe` loads the model without real-time facial animation.)
+1. In **Settings → Launcher → Folders → VODKA core**, choose **`vodka-si.exe`** in the same folder. The stock runtime lacks the facial animation interface.
 2. Launch the game, open the VicePeds menu, assign **`Si.character`** to Lucia, and exit the game.
 3. Wait for VicePeds to finish building archives (several minutes on first run; wait until the builder console closes and `mods\Custom Characters\loader\places-built.txt` records `lucia si.character`), then relaunch.
 
@@ -90,7 +106,7 @@ powershell -ExecutionPolicy Bypass -File .\installer\Install-SiMod.ps1 -Vodka $a
 
 1. Restore Lucia to the stock character in VicePeds and exit the game.
 2. Wait for VicePeds to finish rebuilding: **confirm the builder process has exited and `mods\Custom Characters\loader\places-built.txt` no longer contains `lucia si.character`**.
-3. Switch the launcher runtime back to stock `vodka.exe` and close the launcher.
+3. Switch the launcher runtime back to stock `vodka-continued.exe` and close the launcher.
 4. Open PowerShell in the extracted folder, set `$app` again, and run a dry run followed by uninstall for the standalone Core package.
 
 ```powershell
@@ -106,7 +122,7 @@ The uninstaller verifies every managed file before restoring backups, stops safe
 
 ## Developers & Source
 
-Players can skip this section. To audit or rebuild `vodka-si.exe` and `SiFace.asi` from source, download the matching `Si-Source-v1.0.2.zip` and follow [BUILD.md](BUILD.md).
+Players can skip this section. To audit or rebuild `vodka-si.exe` and `SiFace.asi` from source, download the matching `Si-Source-v1.0.3.zip` and follow [BUILD.md](BUILD.md).
 
 - See [Troubleshooting](docs/FAQ.md) or open an issue with redacted logs if you hit errors, missing outfits, or clipping.
 - This is an unofficial, free fan project unaffiliated with Rockstar Games, Take-Two Interactive, Hypergryph, or upstream tool authors.

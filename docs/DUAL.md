@@ -1,6 +1,6 @@
 # 祀与女管理员同场 / Dual characters
 
-**[Si Core v1.0.2](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) · DualRC02**　[中文单人指南](../README_zh-CN.md) · [Si only](../README.md) · [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1)
+**[Si Core v1.0.3](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.3) · DualRC02**　[中文单人指南](../README_zh-CN.md) · [Si only](../README.md) · [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1)
 
 先按各自发行页的 `SHA256SUMS.txt` 校验两个 ZIP。 / Check each ZIP against the checksums on its own release page.
 
@@ -10,9 +10,9 @@ This mode pairs Si as Lucia with the female Endministrator as Jason. Extract Si 
 
 ## 准备 / Before you start
 
-- 按主指南准备 VODKA 0.9.0、游戏 1.0.2.1、VicePeds Importer 1.0.4 和加载器。请用独立 App、独立导入器和测试数据，预留至少 15 GiB 用于重建。关闭游戏、启动器与构建工具。
-- 若已安装单人版，先在 VicePeds 恢复原版角色，退出并等待重建完成。切回 `vodka.exe`，关闭启动器，使用原安装器卸载。不要删除备份目录。
-- Follow the main guide for dependencies. Use a dedicated App and Importer, isolated data and at least 15 GiB of free space for rebuilding. Close the game, launcher and builder. Restore original characters in VicePeds before switching modes, exit, wait for the rebuild, switch to `vodka.exe`, close the launcher and remove the previous mod with its own uninstaller.
+- 按主指南准备 VODKA Continued 1.1.3、游戏 1.0.2.1、VicePeds Importer 1.0.4 和加载器。请用独立 App、独立导入器和测试数据，预留至少 15 GiB 用于重建。关闭游戏、启动器与构建工具。
+- 若已安装单人版，先在 VicePeds 恢复原版角色，退出并等待重建完成。切回 `vodka-continued.exe`，关闭启动器，使用原安装器卸载。不要删除备份目录。
+- Follow the main guide for dependencies. Use a dedicated App and Importer, isolated data and at least 15 GiB of free space for rebuilding. Close the game, launcher and builder. Restore original characters in VicePeds before switching modes, exit, wait for the rebuild, switch to `vodka-continued.exe`, close the launcher and remove the previous mod with its own uninstaller.
 
 ## 安装 / Install
 
@@ -41,9 +41,9 @@ Launch `vodka-dual.exe`, assign both characters in VicePeds, exit as prompted an
 
 ## 还原 / Remove
 
-先恢复两位主角，退出并等重建结束。切回 `vodka.exe`，关闭启动器。先预检，通过后再卸载。保留 `.dual-core` 直至卸载完成。
+先恢复两位主角，退出并等重建结束。切回 `vodka-continued.exe`，关闭启动器。先预检，通过后再卸载。保留 `.dual-core` 直至卸载完成。
 
-Restore both original characters, exit and wait for completion. Select `vodka.exe` and close the launcher. Keep `.dual-core` intact until removal finishes. Use the second command only if the first succeeds.
+Restore both original characters, exit and wait for completion. Select `vodka-continued.exe` and close the launcher. Keep `.dual-core` intact until removal finishes. Use the second command only if the first succeeds.
 
 ~~~powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\Uninstall-Dual.ps1 -Vodka $app -DryRun

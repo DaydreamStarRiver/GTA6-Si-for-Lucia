@@ -1,31 +1,24 @@
-# 祀 v1.0.2 · 可选双角色模式
+## Si for Lucia v1.0.3 — VODKA Continued Support
 
-在离线故事模式中，可以让祀与女管理员同场，也可以继续单独使用祀。两种模式均保留游戏原声。
+在 **VODKA Continued 1.1.3** 上，安装器现在可以直接识别 `vodka-continued.exe`，无需改名。祀单人模式和双角色模式的表情内核都已更新。仍用 VODKA 0.9.0 的玩家请保留 [v1.0.2](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2)。
 
-| 模式 | 所需文件 | 使用方式 |
+| 玩法 | 下载与安装 | 启动器选择 |
 | --- | --- | --- |
-| 祀替换 Lucia | `Si-Core-v1.0.2.zip` | [单人安装](../README_zh-CN.md)，保留原版 Jason |
-| 祀与女管理员同场 | 祀 Core ＋ [女版 Core v1.0.0-beta.1](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | [双角色安装](DUAL.md)，只解压祀，用 `Install-Dual.ps1` 读取女版 ZIP |
+| 祀替换 Lucia | 解压 `Si-Core-v1.0.3.zip`，按[单人指南](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.3/README_zh-CN.md)安装 | `vodka-si.exe` |
+| 祀与女管理员同场 | 另备 [AdminF Core](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1)，只用[双角色安装器](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.3/docs/DUAL.md) | `vodka-dual.exe` |
 
-请按各自发行页的 `SHA256SUMS.txt` 校验文件。**不要叠装两个单人版。** 切换时请先在 VicePeds 恢复原版角色，退出并等待重建完成，切回 `vodka.exe`，关闭启动器，用旧版附带的卸载脚本还原。安装器会检查重建占用、冲突记录及改名的角色文件。
+**升级前**，在 VicePeds 恢复原角色，等待重建结束，切回原版内核，关闭启动器，用旧版卸载脚本还原。请保留 Continued 1.1.3 配套着色器。解压后双击 `Check-Si.cmd` 可做单人只读预检。两种模式均保留游戏原声。
 
-已在独立环境验证开场同框、两人面部动画和女管理员的 F7 切换。关闭窗口时出现过挂起超时，尚未验证存档写入。请保留独立备份。
+## English
 
----
+The installer now detects `vodka-continued.exe` directly. Both facial animation runtimes target **VODKA Continued 1.1.3**. Keep [v1.0.2](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/releases/tag/v1.0.2) on VODKA 0.9.0.
 
-## Si v1.0.2 · Optional dual mode
+- Extract **Si-Core-v1.0.3.zip** in full. Run `Check-Si.cmd` for a read-only [standalone check](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.3/README.md). Choose `vodka-si.exe` after installation.
+- For [dual mode](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.3/docs/DUAL.md), supply the separate AdminF Core ZIP and use only `Install-Dual.ps1`. Choose `vodka-dual.exe`.
+- Before upgrading, restore the original characters in VicePeds, wait for the rebuild, select your stock runtime, close the launcher and run the previous uninstaller. Keep the matching 1.1.3 shaders. Both modes retain game audio.
 
-Play as Si alone or pair her with the female Endministrator in offline story mode. Both modes keep the original audio.
+仅限离线故事模式。请备份存档。尚未覆盖所有剧情与服装组合。 / Offline story mode only. Back up saves. Some scenes and outfits remain untested.
 
-| Mode | Files | Setup |
-| --- | --- | --- |
-| Si as Lucia | `Si-Core-v1.0.2.zip` | [Standalone guide](../README.md). Keep the original Jason. |
-| Si and the Endministrator | Si Core + [AdminF Core v1.0.0-beta.1](https://github.com/DaydreamStarRiver/GTA6-Endministrator-for-Jason/releases/tag/v1.0.0-beta.1) | [Dual guide](DUAL.md). Extract only Si and pass the intact AdminF ZIP to `Install-Dual.ps1`. |
+[源码构建 / Build](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.3/BUILD.md) · `Si-Source-v1.0.3.zip` · `SHA256SUMS.txt`
 
-Verify each ZIP with `SHA256SUMS.txt` from its own release. **Do not stack the standalone installers.** Restore the original characters, exit and wait for the rebuild. Switch back to `vodka.exe`, close the launcher and use the previous uninstaller before switching. The installer checks for active rebuilds, conflicting records and renamed characters.
-
-The opening scene, both facial drivers and F7 transitions with the Endministrator were tested in isolation. Window close can trigger a suspend timeout. Save writes remain unverified. Keep independent backups.
-
-[开发者构建指南 / Build guide](../BUILD.md) · `Si-Source-v1.0.2.zip` · [模型署名 / Model credits](../CREDITS.md)
-
-[祀 / Si](https://www.aplaybox.com/details/model/XDSY7uSnrc9V) · [女管理员 / Female Endministrator](https://www.aplaybox.com/details/model/jEku8mg1zrSn) · cy174 · *Arknights: Endfield* © Hypergryph
+模型转制 / Model conversion by cy174 · [祀 / Si](https://www.aplaybox.com/details/model/XDSY7uSnrc9V) · [女管理员 / Female Endministrator](https://www.aplaybox.com/details/model/jEku8mg1zrSn) · 角色 / Characters © Hypergryph · [完整署名 / Credits](https://github.com/DaydreamStarRiver/GTA6-Si-for-Lucia/blob/v1.0.3/CREDITS.md)

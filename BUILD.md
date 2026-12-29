@@ -1,17 +1,21 @@
 # Building from Source / 从源码构建
 
-Use the matching **Si-Source-v1.0.2.zip** archive for native rebuilds. The Git repository alone omits the pinned upstream snapshot and model-derived face table. The stock VODKA launcher is installed separately.
+Use the matching **Si-Source-v1.0.3.zip** archive for native rebuilds. The Git repository alone omits the pinned upstream snapshot and model-derived face table. The stock VODKA launcher is installed separately.
 
 ## Rebuild / 重新编译运行时与插件
 
-On x64 Windows, place the following tools on `PATH`. The reference build used standalone Rust **1.100.1** targeting `x86_64-pc-windows-gnu`, Cargo, MinGW-w64 GCC/G++ **16.2**, DXC, and Python 3.11+. If using `rustup`, select the GNU toolchain explicitly via `RUSTUP_TOOLCHAIN` (keep the upstream MSVC toolchain file unmodified because it participates in shader source hashing). Point `DXC` at `dxc.exe` and supply a ViceHook SDK directory containing `inc/nativecaller.h` and `lib/ViceHook.lib`. Choose a short empty output path outside the game directory:
+On x64 Windows, place the following tools on `PATH`. The reference build used standalone Rust **1.100.1** targeting `x86_64-pc-windows-gnu`, Cargo, MinGW-w64 GCC/G++ **16.2**, DXC, and Python 3.11+. If using `rustup`, select the GNU toolchain explicitly via `RUSTUP_TOOLCHAIN` (keep the upstream MSVC toolchain file unmodified because it participates in shader source hashing). Point `DXC` at `dxc.exe` and supply a ViceHook 0.37.0 SDK directory containing `inc/nativecaller.h` and `lib/ViceHook.lib`. Choose a short empty output path outside the game directory:
+
+Fetch the 13 pinned FidelityFX files into a separate directory. The fetch script verifies SHA-256. Keep `LARP_FFX_DIR` set for both builds.
 
 ```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\snapshot\vodka\scripts\fetch-ffx.ps1 -Dest D:\Build\ffx
+$env:LARP_FFX_DIR = 'D:\Build\ffx'
 python -B .\scripts\runtime.py build .\snapshot D:\SDK\ViceHook D:\Build\SiBuild -j 8
 python -B .\tests\test_install.py
 ```
 
-Add `--offline` to the first command when all `Cargo.lock` dependencies are already cached. No game installation is required to compile. Run `vodka-si.exe config` in an isolated empty directory to smoke-test the binary before deployment.
+Add `--offline` to the runtime.py build command when all `Cargo.lock` dependencies are already cached. No game installation is required to compile. Run `vodka-si.exe config` in an isolated empty directory to smoke-test the binary before deployment.
 
 The build copies the pinned upstream snapshot, applies the project Rust overlays (including all three facial integration points), and rebuilds `si.bin` from the four mesh records in `snapshot/face-table.json`. Each record defines a byte offset, packed vertex positions in hex, and per-vertex deltas for `blink`, `wide`, `round`, and `open`. The expected binary digest is verified before compilation; modifying the rig requires regenerating the table and updating the digest and stream-layout checks together.
 
@@ -24,7 +28,7 @@ python -B .\scripts\runtime.py prepare D:\Source\vodka D:\Assets\si.bin D:\Build
 python -B .\scripts\character.py D:\Assets\Si.character D:\Assets\Si-Jaw.glb D:\Build\Si.character
 ```
 
-- `prepare` copies only the files pinned in `scripts/runtime-inputs.json` from a matching VODKA `0.9.0` tree with original line endings. The full-file overlays under `source/vodka`, `source/larp-gpu`, and `source/larp-opus` replace the corresponding paths. The snapshot inside `Si-Source-v1.0.2.zip` is already prepared.
+- `prepare` copies only the files pinned in `scripts/runtime-inputs.json` from a matching VODKA Continued `1.1.3` (`b2676aa6`) tree with original line endings. The full-file overlays under `source/vodka`, `source/larp-gpu`, and `source/larp-opus` replace the corresponding paths. The snapshot inside `Si-Source-v1.0.3.zip` is already prepared.
 - `character.py` updates gaze weights and refreshes the embedded character digest. For repacking without modifying the rig, reuse `payload/core/Si.character` from the matching Core archive. Model and face table terms are documented in [CREDITS.md](CREDITS.md).
 
 ## Packaging / 打包发行归档

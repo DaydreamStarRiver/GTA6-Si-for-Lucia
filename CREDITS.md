@@ -21,7 +21,7 @@ The adapted GLB inside `Si.character` is required for local rebuilding via ViceP
 
 ## 致谢 / Acknowledgements
 
-Thanks to [VODKA](https://github.com/skuza-oss/vodka), [VicePeds](https://github.com/FrosttysBots/VicePeds), [ViceHook](https://github.com/0x000NULL/vicehook), and [vicerpf-modloader](https://github.com/0x000NULL/vicerpf-modloader).
+Thanks to [VODKA Continued 1.1.3](https://codefloe.com/ClemEsBot1/vodka-continued/releases/tag/vodka-continued-1.1.3), [VODKA](https://github.com/skuza-oss/vodka), [VicePeds](https://github.com/FrosttysBots/VicePeds), [ViceHook](https://github.com/0x000NULL/vicehook), and [vicerpf-modloader](https://github.com/0x000NULL/vicerpf-modloader).
 
 
 ## DualRC02 · 女管理员 / Female Endministrator

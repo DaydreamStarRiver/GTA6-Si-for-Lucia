@@ -332,13 +332,16 @@ def main():
         print('Checksums OK')
         return
     app=plain(a.app)
-    need(plain(app/'vodka.exe').is_file(),'Specify the folder containing the original vodka.exe')
+    need(any(plain(app / exe).is_file() for exe in ("vodka.exe", "vodka-continued.exe")),
+         "Specify the folder containing vodka.exe or vodka-continued.exe and mods")
     if a.action=='check-installed-voice':
         bank=plain(app/'SiVoice')
         state=read(app/'.si-voice/state.json')
         need(state['phase']=='installed' and all(current(bank/n)==state['files'][n]['new'] for n in VOICE),'Incomplete local bank')
         check_bank(bank)
         return
+    if a.action == "install" and not plain(app / "vodka-continued.exe").is_file():
+        print("WARNING: Si v1.0.3 requires Continued 1.1.3 with matching shaders. For VODKA 0.9.0 use Si v1.0.2.")
     tasks=subprocess.check_output([str(Path(os.environ['SystemRoot'])/'System32/tasklist.exe'),'/fo','csv','/nh']).lower()
     need(b'"' in tasks and not re.search(rb'(?im)^"(vodka[^"]*|game_scarlett_master|customcharacters|vicepeds[^"]*)\.exe"',tasks),'Close the game, launcher and character builder')
     if a.group == 'voice' or (a.group == 'auto' and a.action == 'uninstall' and not (app/'.si-core').exists()):

@@ -137,6 +137,17 @@ class CoreInstall(unittest.TestCase):
     def run_core(self,fn,*args,**kw):
         with patch.object(m,'CHAR_SHA',self.char_sha), patch.object(pi,'BASES',self.bases):
             return fn(*args,**kw)
+    def test_continued_directory(self):
+        stock=self.app/'vodka.exe'
+        continued=self.app/'vodka-continued.exe'
+        stock.rename(continued)
+        argv=['manage.py','install','--app',str(self.app),'--payload',str(self.p.parent),'--group','core','--dry']
+        with patch.object(sys,'argv',argv), patch.object(m.subprocess,'check_output',return_value=b'"idle.exe"'):
+            self.run_core(m.main)
+            self.assertFalse((self.app/'.si-core').exists())
+            continued.rename(self.app/'vodka-continued-launcher.exe')
+            with self.assertRaisesRegex(ValueError,'vodka-continued'):
+                self.run_core(m.main)
     def test_preflight_rejects_other_installation_records(self):
         for name in (".dual-core", ".endmin-core"):
             with self.subTest(name=name):
@@ -206,6 +217,7 @@ class CoreInstall(unittest.TestCase):
         self.assertTrue((self.app/'vodka-si.exe').is_file())
         self.assertTrue((self.app/'mods/SiFace.asi').is_file())
         self.assertTrue((self.app/m.CHAR/'Si.character').is_file())
+        self.assertIn('vodka-continued.exe',(self.zdd/'install.py').read_text('utf8'))
         self.assertIn('vodka-si.exe',(self.zdd/'install.py').read_text('utf8'))
         self.assertIn('SI_ITEMS',(self.zdd/'wardrobe.py').read_text('utf8'))
         for helper in ('lucia_scenes.py','lucia_scenes.json','si_eyes.py'):

@@ -1,4 +1,4 @@
-"""Build the local VODKA 0.9.0 dual runtime with both face drivers and HeadCam. Python 3.11+."""
+"""Build the local VODKA Continued 1.1.3 dual runtime with both face drivers and HeadCam. Python 3.11+."""
 import argparse
 import hashlib
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAY = {
+    "apps/larp/build.rs": "vodka/build.rs",
     "crates/larp-gpu/src/si.rs":"larp-gpu/si.rs",
     "apps/larp/agility.def": "vodka/agility.def",
     "apps/larp/src/main.rs": "vodka/main.rs",
@@ -153,21 +154,9 @@ def run_build(snapshot, sdk, out, offline, jobs):
         (tree / dst).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "source" / src, tree / dst)
 
-    # Resolve the workspace marker at runtime so no maintainer checkout path enters the binary.
-    policy = tree / "crates/larp-core/src/policy.rs"
-    text = policy.read_text(encoding="utf8")
-    old = 'Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")'
-    check(text.count(old) == 1, "policy drift")
-    policy.write_text(
-        text.replace(
-            old,
-            """std::env::current_exe().ok().and_then(|exe| {
-        exe.ancestors().find(|p| p.join(ROOT_MARKER).is_file()).map(Path::to_path_buf)
-    }).unwrap_or_default()""",
-        ).replace("// crates/larp-core -> workspace root", "// Discover a checkout around this executable, if present."),
-        encoding="utf8",
-    )
-
+    # Upstream now checks destination ancestors without embedding the checkout.
+    check('ancestor.join(ROOT_MARKER)' in (tree/'crates/larp-core/src/policy.rs').read_text('utf8'), 'policy drift')
+    check(os.environ.get("LARP_FFX_DIR"), "Run scripts/fetch-ffx.ps1 from the snapshot and set LARP_FFX_DIR")
     (tree / MALE_TABLE).write_bytes(male_bytes)
     (tree / FP_TABLE).write_bytes(fp_bytes)
     check(sha(tree / MALE_TABLE) == MALE_SHA, "male.bin rebuild digest mismatch")
@@ -182,7 +171,7 @@ def run_build(snapshot, sdk, out, offline, jobs):
     env.update(
         CARGO_ENCODED_RUSTFLAGS="\x1f".join(flags),
         CARGO_TARGET_DIR=str(out / "target"),
-        VODKA_BUILD_ID="e71f45ab-DualRC02",
+        VODKA_BUILD_ID="b2676aa6-Dual-103",
         CARGO_PROFILE_RELEASE_DEBUG="0",
         CARGO_PROFILE_RELEASE_STRIP="symbols",
         CARGO_PROFILE_RELEASE_CODEGEN_UNITS="16",

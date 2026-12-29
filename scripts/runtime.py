@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAY = {
+    "apps/larp/build.rs": "vodka/build.rs",
     'apps/larp/agility.def':'vodka/agility.def',
     'apps/larp/src/main.rs':'vodka/main.rs',
     'crates/larp-gpu/src/pieces.rs':'vodka/pieces.rs',
@@ -57,15 +58,9 @@ def run_build(snapshot, sdk, out, offline, jobs):
     for dst,src in OVERLAY.items():
         (tree/dst).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(ROOT/'source'/src,tree/dst)
-    # Resolve the workspace marker at runtime. Never compile the maintainer's absolute
-    # checkout into the shipping EXE. Keep the ancestor check on each destination.
-    policy=tree/'crates/larp-core/src/policy.rs'
-    text=policy.read_text(encoding='utf8')
-    old='Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")'
-    check(text.count(old)==1, 'policy drift')
-    policy.write_text(text.replace(old, """std::env::current_exe().ok().and_then(|exe| {
-        exe.ancestors().find(|p| p.join(ROOT_MARKER).is_file()).map(Path::to_path_buf)
-    }).unwrap_or_default()""").replace('// crates/larp-core -> workspace root','// Discover a checkout around this executable, if present.'), encoding='utf8')
+    # Upstream now checks destination ancestors without embedding the checkout.
+    check('ancestor.join(ROOT_MARKER)' in (tree/'crates/larp-core/src/policy.rs').read_text('utf8'), 'policy drift')
+    check(os.environ.get("LARP_FFX_DIR"), "Run scripts/fetch-ffx.ps1 from the snapshot and set LARP_FFX_DIR")
     with (tree/TABLE).open('xb') as f:
         for mesh in json.loads((snapshot/'face-table.json').read_text('ascii')):
             stream = bytes.fromhex(mesh['stream'])
@@ -80,7 +75,7 @@ def run_build(snapshot, sdk, out, offline, jobs):
     maps = [(home,'/cargo'),(out,'/build'),(ROOT,'/si'),(Path.home(),'/user')]
     flags = ['--remap-path-prefix='+str(p)+'='+s for p,s in reversed(maps)]
     env.update(CARGO_ENCODED_RUSTFLAGS='\x1f'.join(flags),CARGO_TARGET_DIR=str(out/'target'),
-        VODKA_BUILD_ID='e71f45ab-SiFace04-RC1',CARGO_PROFILE_RELEASE_DEBUG='0',
+        VODKA_BUILD_ID='b2676aa6-Si-103',CARGO_PROFILE_RELEASE_DEBUG='0',
         CARGO_PROFILE_RELEASE_STRIP='symbols', CARGO_PROFILE_RELEASE_CODEGEN_UNITS='16',
         CARGO_PROFILE_RELEASE_LTO='off',CFLAGS=' '.join('-ffile-prefix-map='+str(p)+'='+s for p,s in maps if ' ' not in str(p)))
     env['CXXFLAGS']=env['CFLAGS']

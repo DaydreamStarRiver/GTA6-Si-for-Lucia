@@ -76,7 +76,7 @@ def verify(folder):
     need(b"lab_fp_v2" in (folder / "HeadCam.asi").read_bytes(), "Wrong build HeadCam.asi")
     need(hashes["Si.character"]=="b4fceb89179900acdfda9120f2b45e614e0a738b40049b31e1bc5965526de2c0","Wrong Si.character")
     need(b"si_face_v4" in rt_bytes and b"si_face_v4" in (folder/"SiFace.asi").read_bytes(), "Wrong Si runtime")
-    need(b"e71f45ab-DualRC02" in rt_bytes, "Wrong dual build")
+    need(b"b2676aa6-Dual-103" in rt_bytes, "Wrong dual build")
     return hashes
 
 
@@ -368,7 +368,10 @@ def main():
         print("Checksums OK")
         return
     app = plain(a.app)
-    need(plain(app / "vodka.exe").is_file(), "Specify the folder containing the original vodka.exe")
+    need(any(plain(app / exe).is_file() for exe in ("vodka.exe", "vodka-continued.exe")),
+         "Specify the folder containing vodka.exe or vodka-continued.exe and mods")
+    if a.action == "install" and not plain(app / "vodka-continued.exe").is_file():
+        print("WARNING: Si v1.0.3 requires Continued 1.1.3 with matching shaders. For VODKA 0.9.0 use Si v1.0.2.")
     tasks = subprocess.check_output([str(Path(os.environ["SystemRoot"]) / "System32/tasklist.exe"), "/fo", "csv", "/nh"]).lower()
     need(
         b'"' in tasks and not re.search(rb'(?im)^"(vodka[^"]*|game_scarlett_master|customcharacters|vicepeds[^"]*)\.exe"', tasks),

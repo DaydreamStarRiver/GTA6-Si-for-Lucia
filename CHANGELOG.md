@@ -1,5 +1,11 @@
 # Si for Lucia
 
+## 1.0.3 · VODKA Continued Support
+
+- Rebased the standalone and dual runtimes on VODKA Continued 1.1.3. Keep v1.0.2 on the older 0.9.0 setup.
+- Both installers and the Importer recognize `vodka-continued.exe`. The stock runtime stays in place.
+- Added `Check-Si.cmd` for a read-only standalone install check. See [troubleshooting](docs/FAQ.md) for missing installer files.
+
 ## 1.0.2 · DualRC02
 
 - 增加与女管理员 v1.0.0-beta.1 搭配使用的[双角色模式](docs/DUAL.md)。保留祀单人模式。
