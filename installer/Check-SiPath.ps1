@@ -16,9 +16,13 @@ if(!$item.PSIsContainer){
     $item=$item.Directory
 }
 $app=$item.FullName
-if(!(Test-Path -LiteralPath (Join-Path $app 'mods') -PathType Container)){throw 'Choose the folder containing the runtime EXE and mods.'}
+if(!(Test-Path -LiteralPath (Join-Path $app 'mods') -PathType Container)){
+    Write-Host 'Missing mods folder. Choose the runtime folder with ViceHook and VicePeds Mod 1.0.4 installed.'
+    exit 3
+}
 & $Python -I -B -c 'import sys;sys.exit(int(sys.version_info < (3,11)))'
 if($LASTEXITCODE){throw 'Python 3.11 or later is required.'}
 & $scriptPath -Vodka $app -Python $Python -CoreOnly -DryRun
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host 'The check did not install anything. It cannot test runtime or shader compatibility.'
 Write-Host 'Use v1.0.3 with Continued 1.1.3 and its matching shaders. For VODKA 0.9.0 keep Si v1.0.2.'

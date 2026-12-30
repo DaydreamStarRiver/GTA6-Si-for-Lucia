@@ -6,6 +6,20 @@
 
 Extract all of `Si-Core-v1.0.3.zip`. Open its `installer` folder, type `powershell` in the address bar and press Enter. `Test-Path .\Install-SiMod.ps1` should return `True`. The checksum list alone contains no installer. These steps are for Si alone.
 
+### 找不到 `importer.json` 或指向旧目录 / Missing or outdated `importer.json`
+
+如果报错包含 `[Errno 2]` 和 `mods\Custom Characters\loader\importer.json`，先检查当前 VODKA 目录。这个文件由 VicePeds Importer 生成，请勿手动创建或从旧目录复制。
+
+1. 确认当前 VODKA 已安装 ViceHook。从 [VicePeds 1.0.4](https://github.com/FrosttysBots/VicePeds/releases/tag/v1.0.4) 下载 `VicePeds-Mod-1.0.4.zip` 和 `VicePeds-Importer-1.0.4.zip`。将 Mod 安装到当前 VODKA，并完整解压 Importer。
+2. 在命令提示符运行 `python -m pip install pillow`。打开 `VicePeds Importer.exe`，点击右上角齿轮，确认 `Game folder` 和 `VODKA folder` 都显示 `Found`。即使显示 `Found`，也要核对 VODKA 目录是否包含本次选用的 `vodka-continued.exe` 和 `mods`。
+3. 关闭并重新打开 Importer，等几秒再退出。确认上述文件已生成后，单人模式重新运行 `Check-Si.cmd`，双角色模式按[双角色指南](DUAL.md)重新预检。
+
+If you see `[Errno 2]` for `mods\Custom Characters\loader\importer.json`, check your current VODKA folder. VicePeds Importer generates this file. Do not create it by hand or copy it from another installation.
+
+1. Check that ViceHook is installed. Download `VicePeds-Mod-1.0.4.zip` and `VicePeds-Importer-1.0.4.zip` from [VicePeds 1.0.4](https://github.com/FrosttysBots/VicePeds/releases/tag/v1.0.4). Install the Mod in the current VODKA installation and fully extract the Importer.
+2. Run `python -m pip install pillow` in Command Prompt. Open `VicePeds Importer.exe` and click the gear icon. Both `Game folder` and `VODKA folder` should show `Found`. Even if both do, check that the selected VODKA folder contains the `vodka-continued.exe` and `mods` you want to use.
+3. Close and reopen Importer, wait a few seconds, then exit. Once the file appears, rerun `Check-Si.cmd` for Si alone or repeat the [dual preflight](DUAL.md) for a pairing.
+
 ### 双角色参数不识别 / Unknown dual installer option
 
 `-SiZip` 只能由男版 AdminM 的 `Install-Dual.ps1` 接收，`-AdminZip` 只能由祀包的同名脚本接收。请回到正确的解压目录，按[双角色指南](DUAL.md)预检。下文为祀单人模式。

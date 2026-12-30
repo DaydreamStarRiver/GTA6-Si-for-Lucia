@@ -137,6 +137,43 @@ class CoreInstall(unittest.TestCase):
     def run_core(self,fn,*args,**kw):
         with patch.object(m,'CHAR_SHA',self.char_sha), patch.object(pi,'BASES',self.bases):
             return fn(*args,**kw)
+    def test_missing_importer_gives_setup_steps_without_writes(self):
+        config = self.app / m.CHAR / 'loader/importer.json'
+        config.unlink()
+        config.parent.rmdir()
+        argv = ['manage.py', 'install', '--app', str(self.app), '--dry']
+        with patch.object(sys, 'argv', argv), patch.object(m.subprocess, 'check_output', return_value=b'"idle.exe"'):
+            with self.assertRaises(m.ImporterSetupError) as error:
+                m.main()
+        message = str(error.exception)
+        for hint in ('Missing importer.json', 'python -m pip install pillow', 'VODKA folder', 'Found'):
+            self.assertIn(hint, message)
+        self.assertNotIn(str(self.app), message)
+        self.assertFalse(config.parent.exists())
+        self.assertFalse((self.app / '.si-core').exists())
+
+    def test_importer_config_diagnostics(self):
+        config = self.app / m.CHAR / 'loader/importer.json'
+        original = json.loads(config.read_bytes())
+        places = original['places']
+        wrong = {'CHARACTERSWAP_VODKA': str(self.app.parent / 'Old VODKA')}
+        for data, reason in [
+            (b'{', 'Invalid JSON'),
+            (b'\xff', 'Invalid JSON'),
+            (b'[]', 'places path'),
+            (b'{}', 'places path'),
+            (json.dumps(dict(places=places, env=[])).encode(), 'Invalid env'),
+            (json.dumps(dict(places=places, env=wrong)).encode(), 'another VODKA'),
+            (json.dumps(dict(places=str(self.app / 'tools/characters/places.py'))).encode(), 'places.py'),
+        ]:
+            with self.subTest(reason=reason, data=data):
+                config.write_bytes(data)
+                with self.assertRaisesRegex(m.ImporterSetupError, reason):
+                    m.zdd_path(self.app)
+                self.assertEqual(config.read_bytes(), data)
+        config.write_text(json.dumps(original), encoding='utf-8-sig')
+        self.assertEqual(m.zdd_path(self.app), self.zdd.resolve())
+
     def test_continued_directory(self):
         stock=self.app/'vodka.exe'
         continued=self.app/'vodka-continued.exe'

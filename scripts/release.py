@@ -11,7 +11,7 @@ READMES=['README.md','README_zh-CN.md']
 PREVIEWS=['media/preview-outfit.jpg','media/preview-face.jpg']
 DOCS=READMES+PREVIEWS+['BUILD.md','CHANGELOG.md','CREDITS.md','THIRD_PARTY_NOTICES.md',
                       'LICENSE','docs/FAQ.md','docs/RELEASE.md']
-TOOLS=['Check-Si.cmd','installer/Check-SiPath.ps1']+['installer/'+n for n in ['manage.py','patch_importer.py','Install-SiMod.ps1','Uninstall-SiMod.ps1',
+TOOLS=['Check-Si.cmd','installer/Check-SiPath.ps1']+['installer/'+n for n in ['si_importer.py','manage.py','patch_importer.py','Install-SiMod.ps1','Uninstall-SiMod.ps1',
                                 'Toggle-SiVoice.ps1','Verify-Checksums.ps1']]
 def hashes(files):
     return ''.join(m.sha(p)+'  '+n+'\n' for n,p in sorted(files.items()))

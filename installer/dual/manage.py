@@ -15,6 +15,13 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+# Python -I omits the installer directory from the module search path.
+sys.path.insert(0, str(HERE.parent))
+try:
+    from si_importer import ImporterSetupError, importer_settings
+finally:
+    sys.path.pop(0)
+
 PATCH = ["build.py","atlas.py","si_items.py.inc","lucia_scenes.py","lucia_scenes.json","si_eyes.py","endmin_scenes.py","jason_rules.json","LICENSE"]
 CORE = ["vodka-dual.exe","SiFace.asi","Si.character","Endmin.asi","HeadCam.asi","AdminF.character"] + ["importer/"+n for n in PATCH]
 ZDD_PATCHED = ("build.py","install.py","atlas.py","wardrobe.py")
@@ -81,11 +88,7 @@ def verify(folder):
 
 
 def zdd_path(app):
-    spec = read(app / CHAR / "loader/importer.json")
-    places = plain(spec["places"])
-    need(places.is_file() and places.parts[-3:] == ("tools", "characters", "places.py"), "Invalid VicePeds importer path")
-    vod = spec.get("env", {}).get("CHARACTERSWAP_VODKA")
-    need(not vod or plain(vod) == app, "VicePeds points at another installation")
+    places, _ = importer_settings(app, plain)
     root = places.parents[2]
     for n in [
         "tools/data/names.txt",
@@ -275,8 +278,8 @@ def uninstall(app, z, dry, recovery=False):
 from contextlib import contextmanager
 
 def work_dir(app, z):
-    spec = read(app / CHAR / "loader/importer.json")
-    raw = spec.get("env", {}).get("CHARACTERSWAP_WORK") or os.environ.get("CHARACTERSWAP_WORK")
+    _, env = importer_settings(app, plain)
+    raw = env.get("CHARACTERSWAP_WORK") or os.environ.get("CHARACTERSWAP_WORK")
     work = Path(raw) if raw else z.parents[1] / "work/installer"
     need(work.is_absolute(), "Importer work directory must be absolute")
     return plain(work)
@@ -394,6 +397,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except ImporterSetupError as e:
+        print(e, file=sys.stderr)
+        sys.exit(3)
     except Exception as e:
         print("Dual installer:", e, file=sys.stderr)
         sys.exit(1)
